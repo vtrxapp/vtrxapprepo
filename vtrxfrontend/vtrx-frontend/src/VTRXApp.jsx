@@ -24,14 +24,13 @@ const API_URL = typeof import.meta !== "undefined" && import.meta.env && import.
 // When no real backend URL is set, all API calls silently succeed (demo/preview mode)
 const DEMO_MODE = false;
 
-// Public demo mode — landing-page visitors can explore the real app via ?demo=1
-// in the URL, without an account. Lands straight on a pre-filled sample
-// dashboard instead of onboarding, and — like DEMO_MODE — mocks every API call.
-// That second part also sidesteps a real hazard: several dashboard children
-// fire unauthenticated fetches on mount, and apiCall's session-expired handler
-// forces phase back to "login" on a real 401 — mocking every call means that
-// never fires underneath a visitor who was never signed in to begin with.
-const PUBLIC_DEMO = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("demo") === "1";
+// Public demo mode — anyone can explore the real app without an account.
+// Lands straight on a pre-filled sample dashboard instead of onboarding,
+// and mocks every API call. That sidesteps a real hazard: several dashboard
+// children fire unauthenticated fetches on mount, and apiCall's session-expired
+// handler forces phase back to "login" on a real 401 — mocking every call means
+// that never fires underneath a visitor who was never signed in to begin with.
+const PUBLIC_DEMO = true;
 
 // ── API Helper ────────────────────────────────────────────────────────────────
 const apiCall = async (endpoint, options = {}) => {
@@ -11277,7 +11276,7 @@ function VTRXAppInner({ setPaymentPlan }) {
       // Fire-and-forget: generate free AI onboarding analysis + schedule 5-min notification
       apiCall("/ai/onboarding-analysis", { method: "POST", skipAuthRedirect: true }).catch(() => {});
     }
-    if (!isSignedIn) {
+    if (!isSignedIn && !PUBLIC_DEMO) {
       setPhase("login");
       return;
     }
@@ -11433,7 +11432,9 @@ function VTRXAppInner({ setPaymentPlan }) {
   // Load real data on mount — also drives splash → onboarding/dashboard transition
   const _splashRanRef = useRef(false);
   useEffect(()=>{
-    if (!clerkLoaded || _splashRanRef.current) return;
+    if (_splashRanRef.current) return;
+    // For PUBLIC_DEMO, skip waiting for Clerk to load — go straight to dashboard
+    if (!PUBLIC_DEMO && !clerkLoaded) return;
     _splashRanRef.current = true;
 
     const MIN_SPLASH_MS = 2500;
@@ -11445,6 +11446,8 @@ function VTRXAppInner({ setPaymentPlan }) {
     };
 
     if (DEMO_MODE && !PUBLIC_DEMO) { afterSplash("onboarding"); return; }
+    // For PUBLIC_DEMO, go straight to dashboard (no onboarding needed)
+    if (PUBLIC_DEMO && (!isSignedIn || isSignedIn === undefined)) { afterSplash("dashboard"); return; }
     if (!isSignedIn && !PUBLIC_DEMO) { afterSplash("onboarding"); return; }
 
     // skipAuthRedirect: this is the initial app-load fetch, fired on every page
