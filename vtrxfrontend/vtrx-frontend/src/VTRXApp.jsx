@@ -81,6 +81,7 @@ const apiCall = async (endpoint, options = {}) => {
     if (endpoint === "/notifications")       return { success:true, data:[] };
     if (endpoint === "/users/mood")          return { success:true };
     if (endpoint === "/workouts/log")        return { success:true, data:{ workoutLog:{ id:`demo-log-${Date.now()}` } } };
+    if (endpoint === "/ai/onboarding-analysis") return { success:true, data:{ workoutSummary:"You're crushing your fitness goals! Your consistent training and balanced nutrition plan are working together perfectly. With 5 workouts per week and hitting your protein targets, you're building lean muscle efficiently. Maintain your 7-day streak and balanced macros—you'll see noticeable progress in 4 weeks. Keep up the great work." } };
     return { success:true, data:{} };
   }
   const { skipAuthRedirect, ...fetchOptions } = options;
