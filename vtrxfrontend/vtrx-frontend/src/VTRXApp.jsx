@@ -95,7 +95,7 @@ const apiCall = async (endpoint, options = {}) => {
     if (endpoint.startsWith("/workouts/exercise-video")) {
       let nm = ""; try { nm = decodeURIComponent(endpoint.split("name=")[1] || ""); } catch (_e) {}
       const id = DEMO_EXERCISE_VIDEOS[nm.toLowerCase().replace(/[^a-z]/g, "")];
-      return { success:true, data: id ? { videoUrl:`https://www.youtube.com/watch?v=${id}` } : {} };
+      return { success:true, data: id ? { videoUrl:`https://www.youtube.com/watch?v=${id}`, thumbnailUrl:`https://i.ytimg.com/vi/${id}/mqdefault.jpg` } : {} };
     }
     return { success:true, data:{} };
   }
