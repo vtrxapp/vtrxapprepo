@@ -58,7 +58,7 @@ const apiCall = async (endpoint, options = {}) => {
     ] }] } } };
     if (endpoint === "/nutrition/active-plan") { const day=(cal)=>({ day_total_calories:cal, meals:[ {meal_name:"Greek Yogurt & Berry Bowl",recipe_name:"Greek Yogurt & Berry Bowl",calories:420,protein_g:32,carbs_g:45,fat_g:12}, {meal_name:"Grilled Chicken & Quinoa Salad",recipe_name:"Grilled Chicken & Quinoa Salad",calories:580,protein_g:45,carbs_g:55,fat_g:18}, {meal_name:"Salmon, Sweet Potato & Greens",recipe_name:"Salmon, Sweet Potato & Greens",calories:650,protein_g:42,carbs_g:48,fat_g:24} ] }); return { success:true, data:{ plan:{
       plan_name:"Build Muscle: Balanced Plan",
-      plan_summary:"A protein-forward plan built around your goal, fitness level, and training days.",
+      plan_summary:"A protein-forward plan built around your goal, fitness level and training days.",
       daily_targets:{ calories:1650, protein_g:119, carbs_g:148, fat_g:54 },
       week:{ monday:day(1650), tuesday:day(1650), wednesday:day(1650), thursday:day(1650), friday:day(1650), saturday:day(1650), sunday:day(1650) },
       supplement_suggestions:[
@@ -81,7 +81,7 @@ const apiCall = async (endpoint, options = {}) => {
     if (endpoint === "/notifications")       return { success:true, data:[] };
     if (endpoint === "/users/mood")          return { success:true };
     if (endpoint === "/workouts/log")        return { success:true, data:{ workoutLog:{ id:`demo-log-${Date.now()}` } } };
-    if (endpoint === "/ai/onboarding-analysis") return { success:true, data:{ workoutSummary:"Your training program is perfectly aligned with your 'Build Muscle' goal. With 5 days per week at intermediate level, you're hitting the sweet spot for hypertrophy. Your Upper Body Strength and Pull Day sessions target all major muscle groups effectively. The HIIT Cardio and rest days ensure adequate recovery. Your 7-day streak shows excellent consistency—keep this momentum and you'll achieve visible results within 4-6 weeks.", nutritionSummary:"Your nutrition plan is excellently structured for muscle building. At 1,650 calories daily with 119g protein, you're hitting the macros perfectly for your 5-day training split. The balance of protein (29%), carbs (36%), and fat (29%) supports both performance and recovery. Your meals are nutrient-dense and practical—Greek yogurt bowls for quick protein, grilled chicken salads for variety, and salmon for omega-3s. Keep logging meals for 2 more weeks to dial in portion sizes, then you'll be on autopilot." } };
+    if (endpoint === "/ai/onboarding-analysis") return { success:true, data:{ workoutSummary:"Your training program is perfectly aligned with your 'Build Muscle' goal. With 5 days per week at intermediate level, you're hitting the sweet spot for hypertrophy. Your Upper Body Strength and Pull Day sessions target all major muscle groups effectively. The HIIT Cardio and rest days ensure adequate recovery. Your 7-day streak shows excellent consistency keep this momentum and you'll achieve visible results within 4-6 weeks.", nutritionSummary:"Your nutrition plan is excellently structured for muscle building. At 1,650 calories daily with 119g protein, you're hitting the macros perfectly for your 5-day training split. The balance of protein (29%), carbs (36%) and fat (29%) supports both performance and recovery. Your meals are nutrient-dense and practical Greek yogurt bowls for quick protein, grilled chicken salads for variety and salmon for omega-3s. Keep logging meals for 2 more weeks to dial in portion sizes, then you'll be on autopilot." } };
     return { success:true, data:{} };
   }
   const { skipAuthRedirect, ...fetchOptions } = options;
@@ -545,14 +545,14 @@ const DAILY_NUTRITION_FACTS = [
   },
   {
     focus:      "Healthy Fats",
-    fact:       "Healthy fats support hormone production, joint lubrication, and help absorb fat-soluble vitamins (A, D, E, K). They also provide long-lasting energy, ideal for lower-intensity days.",
+    fact:       "Healthy fats support hormone production, joint lubrication and help absorb fat-soluble vitamins (A, D, E, K). They also provide long-lasting energy, ideal for lower-intensity days.",
     examples:   "Best sources: avocado, extra-virgin olive oil, almonds, walnuts, chia seeds, fatty fish, nut butters.",
     recipeTag:  "Low Carb",
     showRecipe: true,
   },
   {
     focus:      "Hydration & Performance",
-    fact:       "Even 2% dehydration can reduce strength and endurance by up to 20%. Water regulates body temperature, carries nutrients to cells, and removes waste from muscles.",
+    fact:       "Even 2% dehydration can reduce strength and endurance by up to 20%. Water regulates body temperature, carries nutrients to cells and removes waste from muscles.",
     examples:   "Aim for 2.5–3.5 L daily. Around intense sessions, add electrolytes: sodium, potassium, magnesium.",
     showRecipe: false,
   },
@@ -572,7 +572,7 @@ const DAILY_NUTRITION_FACTS = [
   },
   {
     focus:      "Micronutrients & Vitamins",
-    fact:       "Vitamins and minerals act as co-factors in hundreds of metabolic reactions. Iron carries oxygen to muscles, magnesium calms the nervous system, and vitamin C speeds tissue repair.",
+    fact:       "Vitamins and minerals act as co-factors in hundreds of metabolic reactions. Iron carries oxygen to muscles, magnesium calms the nervous system and vitamin C speeds tissue repair.",
     examples:   "Eat the rainbow: leafy greens, berries, bell peppers, pumpkin seeds, legumes, citrus fruit, dark chocolate.",
     showRecipe: false,
   },
@@ -1667,7 +1667,7 @@ function SwipeableSet({ set:s, index:i, activeSet, onUpdate, onComplete, onDelet
           {!isTimed && (
             <div style={{ flex:1 }}>
               <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5 }}>Weight (lbs)</div>
-              <input type="text" inputMode="decimal" pattern="[0-9]*\.?[0-9]*" placeholder="—" value={s.weight} onChange={e=>onUpdate("weight",e.target.value)} disabled={s.done}
+              <input type="text" inputMode="decimal" pattern="[0-9]*\.?[0-9]*" placeholder="" value={s.weight} onChange={e=>onUpdate("weight",e.target.value)} disabled={s.done}
                 style={{ width:"100%",background:s.done?"rgba(34,197,94,0.08)":"rgba(255,255,255,0.06)",border:`1px solid ${s.done?"#22C55E33":i===activeSet?`${PRIMARY}55`:"#2a2a2a"}`,borderRadius:10,padding:"10px 12px",fontFamily:FONT,fontWeight:700,fontSize:16,color:s.done?"#22C55E":"#fff",outline:"none",textAlign:"center" }}/>
             </div>
           )}
@@ -1675,7 +1675,7 @@ function SwipeableSet({ set:s, index:i, activeSet, onUpdate, onComplete, onDelet
             <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5 }}>{isTimed ? "Duration (sec)" : "Reps"}</div>
             {isTimed ? (
               <div style={{ display:"flex",alignItems:"center",gap:6 }}>
-                <input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="—" value={s.reps} onChange={e=>onUpdate("reps",e.target.value)} disabled={s.done || timerRunning}
+                <input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="" value={s.reps} onChange={e=>onUpdate("reps",e.target.value)} disabled={s.done || timerRunning}
                   style={{ flex:1,minWidth:0,background:s.done?"rgba(34,197,94,0.08)":timerRunning?"rgba(0,163,255,0.12)":"rgba(255,255,255,0.06)",border:`1px solid ${s.done?"#22C55E33":timerRunning?PRIMARY:i===activeSet?`${PRIMARY}55`:"#2a2a2a"}`,borderRadius:10,padding:"10px 8px",fontFamily:FONT,fontWeight:700,fontSize:16,color:s.done?"#22C55E":"#fff",outline:"none",textAlign:"center" }}/>
                 <button onClick={toggleTimer} disabled={s.done} title={timerRunning?"Stop timer":"Start timer"}
                   style={{ width:36,height:36,borderRadius:"50%",background:timerRunning?"#EF4444":PRIMARY,border:"none",display:"flex",alignItems:"center",justifyContent:"center",cursor:s.done?"default":"pointer",flexShrink:0,transition:"all 0.2s",boxShadow:timerRunning?"0 0 12px rgba(239,68,68,0.5)":`0 0 12px ${PRIMARY}44` }}>
@@ -1685,7 +1685,7 @@ function SwipeableSet({ set:s, index:i, activeSet, onUpdate, onComplete, onDelet
                 </button>
               </div>
             ) : (
-              <input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="—" value={s.reps} onChange={e=>onUpdate("reps",e.target.value)} disabled={s.done}
+              <input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="" value={s.reps} onChange={e=>onUpdate("reps",e.target.value)} disabled={s.done}
                 style={{ width:"100%",background:s.done?"rgba(34,197,94,0.08)":"rgba(255,255,255,0.06)",border:`1px solid ${s.done?"#22C55E33":i===activeSet?`${PRIMARY}55`:"#2a2a2a"}`,borderRadius:10,padding:"10px 12px",fontFamily:FONT,fontWeight:700,fontSize:16,color:s.done?"#22C55E":"#fff",outline:"none",textAlign:"center" }}/>
             )}
           </div>
@@ -2109,7 +2109,7 @@ const EXERCISE_INSTRUCTIONS_MAP = {
   // ── CHEST ───────────────────────────────────────────────────────────────
   "bench press":["Lie flat on the bench with feet firmly on the floor for stability","Grip the bar slightly wider than shoulder-width with an overhand grip","Unrack the bar and lower it to your mid-chest. Keep elbows at 45° from your body","Press the bar upward explosively until your arms are fully extended","Lower the weight slowly over 2–3 seconds. Never bounce off your chest"],
   "barbell bench press":["Lie flat on the bench with feet firmly on the floor for stability","Grip the bar slightly wider than shoulder-width with an overhand grip","Lower the bar to your mid-chest, elbows at roughly 45° to your torso","Press upward until arms are fully extended, squeezing your chest at the top","Lower slowly over 2–3 seconds. Never bounce off your chest"],
-  "dumbbell bench press":["Lie flat on the bench, hold a dumbbell in each hand at chest level","Press both dumbbells upward until your arms are straight, bringing them slightly together","Squeeze your chest at the top of the movement","Lower the dumbbells slowly. Feel a stretch across your chest at the bottom","Keep feet flat, back slightly arched, and shoulders retracted throughout"],
+  "dumbbell bench press":["Lie flat on the bench, hold a dumbbell in each hand at chest level","Press both dumbbells upward until your arms are straight, bringing them slightly together","Squeeze your chest at the top of the movement","Lower the dumbbells slowly. Feel a stretch across your chest at the bottom","Keep feet flat, back slightly arched and shoulders retracted throughout"],
   "incline bench press":["Set the bench to 30–45° and lie back with feet flat on the floor","Grip the bar just outside shoulder-width and unrack it","Lower the bar to your upper chest. Keep elbows at 45–60° from your body","Press back up powerfully until arms are extended. Squeeze your upper chest","Lower slowly: the incline targets the upper pectoral muscle"],
   "incline dumbbell press":["Set the bench to 30–45°, sit back with a dumbbell in each hand resting on your thighs","Kick the dumbbells up as you lie back, positioning them at chest level","Press both dumbbells up and slightly together until arms are straight","Squeeze your upper chest at the top, then lower slowly back to the starting position"],
   "push up":["Place hands slightly wider than shoulder-width on the floor, fingers pointing forward","Start in a straight-arm plank. Keep your body in a rigid straight line from head to heels","Lower your chest toward the floor, keeping elbows at roughly 45° from your body","Press back up powerfully until your arms are fully extended","Keep your core tight throughout. Don't let your hips sag or pike up"],
@@ -2127,7 +2127,7 @@ const EXERCISE_INSTRUCTIONS_MAP = {
   "barbell row":["Stand with feet hip-width apart, grip the bar overhand at hip level","Hinge forward at the hips until your torso is roughly parallel to the floor","Keep your back flat, core braced. Pull the bar to your lower chest or upper abdomen","Drive your elbows back and squeeze your shoulder blades together at the top","Lower slowly under control back to the start"],
   "dumbbell row":["Place your left knee and hand on a flat bench for support","Hold a dumbbell in your right hand and let it hang fully extended","Row the dumbbell to your hip by driving your elbow straight back; keep your back flat","Squeeze your lat at the top and lower slowly","Complete all reps then switch sides"],
   "seated cable row":["Sit at the cable row machine with feet on the platform and knees slightly bent","Grip the handle and sit tall with your back straight and chest up","Pull the handle to your abdomen, driving your elbows back and squeezing your shoulder blades","Hold the contraction for a second, then slowly extend arms back to the start","Avoid rocking your torso. Keep the movement isolated to your back"],
-  "deadlift":["Stand with feet hip-width apart, barbell over your mid-foot","Hinge at your hips and bend your knees to grip the bar just outside your legs","Take a big breath, brace your core, and drive through your heels to pull the bar up","Keep the bar dragging close to your body, up your shins and thighs","Stand fully upright squeezing glutes at the top, then hinge back down under control"],
+  "deadlift":["Stand with feet hip-width apart, barbell over your mid-foot","Hinge at your hips and bend your knees to grip the bar just outside your legs","Take a big breath, brace your core and drive through your heels to pull the bar up","Keep the bar dragging close to your body, up your shins and thighs","Stand fully upright squeezing glutes at the top, then hinge back down under control"],
   "romanian deadlift":["Stand with feet hip-width apart, hold the barbell in front of your thighs with an overhand grip","Push your hips back while keeping your back flat and chest tall","Lower the bar along your legs until you feel a deep hamstring stretch","Drive your hips forward to return to standing, squeezing your glutes at the top","Keep the bar close to your body and maintain a neutral spine throughout"],
   "rdl":["Stand with feet hip-width apart, hold the barbell in front of your thighs with an overhand grip","Push your hips back while keeping your back flat and chest tall","Lower the bar along your legs until you feel a deep hamstring stretch","Drive your hips forward to return to standing, squeezing your glutes at the top"],
   // ── SHOULDERS ───────────────────────────────────────────────────────────
@@ -2150,7 +2150,7 @@ const EXERCISE_INSTRUCTIONS_MAP = {
   "diamond push up":["Get into push-up position but place your hands close together, forming a diamond with thumbs and index fingers","Keep your elbows tucked in close to your body throughout","Lower your chest toward your hands then press back up powerfully","This variation places maximum stress on the triceps"],
   // ── LEGS ────────────────────────────────────────────────────────────────
   "squat":["Stand with feet shoulder-width apart, toes pointing slightly outward","Brace your core and sit back and down as if lowering into a chair","Keep your chest tall and knees tracking over your toes. Do not let them cave in","Lower until your thighs are at least parallel to the floor","Drive through your heels to stand, squeezing your glutes at the top"],
-  "barbell squat":["Set the bar across your upper traps, grip outside shoulder-width, and unrack","Step back with feet shoulder-width apart and toes slightly out","Brace your core. Break at the hips and knees simultaneously and descend until thighs are parallel","Drive powerfully through your heels to stand. Knees track over toes throughout","Keep your chest tall and lower back neutral: no rounding"],
+  "barbell squat":["Set the bar across your upper traps, grip outside shoulder-width and unrack","Step back with feet shoulder-width apart and toes slightly out","Brace your core. Break at the hips and knees simultaneously and descend until thighs are parallel","Drive powerfully through your heels to stand. Knees track over toes throughout","Keep your chest tall and lower back neutral: no rounding"],
   "goblet squat":["Hold a dumbbell or kettlebell vertically at your chest with both hands","Stand with feet shoulder-width apart, toes turned slightly outward","Squat down keeping your chest tall. Let your elbows brush inside your knees at the bottom","Drive through your heels to stand, squeezing your glutes at the top"],
   "leg press":["Sit in the leg press machine with your back and head firmly against the pad","Place feet shoulder-width on the platform, toes slightly turned out","Unlock the safety handles and lower the platform toward you until knees reach 90°","Do not let your lower back round off the pad at the bottom","Drive the platform away pressing through your heels until legs are nearly straight. Do not lock out"],
   "lunge":["Stand tall with feet hip-width apart, hands on hips or holding dumbbells at your sides","Step forward with one leg and lower your back knee toward the floor","Keep your front shin vertical and torso upright. Front knee should not travel past your toes","Push back off your front foot to return to the starting position","Alternate legs for each rep. Focus on balance and control"],
@@ -3035,7 +3035,7 @@ function AISummaryPage({ energyKey, logId, onBack }) {
                   </div>
                   <div style={{ fontFamily:FONT,fontWeight:900,fontSize:17,color:"#fff",marginBottom:8 }}>Get Per-Workout AI Coaching</div>
                   <div style={{ fontFamily:FONT,fontSize:13,color:"#888",lineHeight:1.6,marginBottom:20 }}>
-                    Upgrade to Pro and get a detailed AI analysis after every single workout: form feedback, intensity score, and personalised next-session recommendations.
+                    Upgrade to Pro and get a detailed AI analysis after every single workout: form feedback, intensity score and personalised next-session recommendations.
                   </div>
                   <button onClick={()=>openPaymentSheet("monthly")} style={{ width:"100%",padding:"15px 0",borderRadius:50,background:"linear-gradient(135deg,#F59E0B,#D97706)",border:"none",fontFamily:FONT,fontWeight:800,fontSize:14,color:"#fff",cursor:"pointer",letterSpacing:1,boxShadow:"0 4px 20px rgba(245,158,11,0.35)" }}>
                     UPGRADE TO PRO
@@ -3114,9 +3114,9 @@ function AISummaryPage({ energyKey, logId, onBack }) {
   const workoutName = summaryData?.name || "Workout Recap";
   const workoutDate = summaryData?.date ? new Date(summaryData.date).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}) : new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const workoutType = summaryData?.type || "STRENGTH";
-  const workoutCalories = summaryData?.calories || metricsData.caloriesBurned || "—";
-  const workoutDuration = summaryData?.duration || metricsData.duration || "—";
-  const workoutMood = summaryData?.mood || "—";
+  const workoutCalories = summaryData?.calories || metricsData.caloriesBurned || "";
+  const workoutDuration = summaryData?.duration || metricsData.duration || "";
+  const workoutMood = summaryData?.mood || "";
 
   return (
     <div style={{ position:"absolute",inset:0,background:BG,display:"flex",flexDirection:"column" }}>
@@ -3643,7 +3643,7 @@ function ForgotPasswordPage({ onBack }) {
     if (submitRef.current) return;
     if (!code.trim() || code.trim().length !== 6) { setErr("Please enter the complete 6-digit code."); return; }
     if (!passwordRegex.test(newPass)) {
-      setErr("Password must be at least 8 characters and include uppercase, lowercase, and a number.");
+      setErr("Password must be at least 8 characters and include uppercase, lowercase and a number.");
       return;
     }
     if (newPass !== confirmPass) { setErr("Passwords do not match."); return; }
@@ -5022,7 +5022,7 @@ function ReadyScreen({ onFinish }) {
   const timeDisplay = time.includes("min") ? time : time + " min";
   const styleList   = Array.isArray(user.workoutStyle) && user.workoutStyle.length > 0 ? user.workoutStyle[0] : "Full Body";
   const workoutName = level + " " + styleList;
-  return <Shell bg="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" overlay="linear-gradient(180deg,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0.6) 40%,rgba(0,0,0,0.94) 100%)"><div style={{ flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"0 32px",textAlign:"center" }}><div style={{ width:100,height:100,borderRadius:"50%",background:"rgba(0,163,255,0.15)",border:`2.5px solid ${PRIMARY}`,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 28px",boxShadow:`0 0 50px rgba(0,163,255,0.4)`,opacity:v?1:0,transform:v?"scale(1)":"scale(0.6)",transition:"all 0.5s cubic-bezier(0.34,1.56,0.64,1)" }}><VTRXLogo size={44}/></div><div style={{ opacity:v?1:0,transform:v?"translateY(0)":"translateY(20px)",transition:"all 0.5s ease 0.25s" }}><div style={{ fontFamily:FONT,fontWeight:900,fontSize:26,color:"#fff",marginBottom:10,lineHeight:1.2 }}>Your Profile is Ready!</div><div style={{ fontFamily:FONT,fontSize:14,color:"rgba(255,255,255,0.65)",lineHeight:1.65,marginBottom:32 }}>VTRX has built your personalised training plan, meal of the day, and first workout — all based on your answers.</div></div><div style={{ width:"100%",background:"rgba(0,163,255,0.12)",border:"1.5px solid rgba(0,163,255,0.4)",borderRadius:20,padding:"20px 22px",marginBottom:28,opacity:v?1:0,transform:v?"translateY(0)":"translateY(20px)",transition:"all 0.5s ease 0.4s" }}><p style={{ fontFamily:FONT,fontWeight:700,fontSize:11,color:PRIMARY,letterSpacing:2,marginBottom:14 }}>YOUR FIRST WORKOUT IS READY</p><div style={{ display:"flex",alignItems:"center",gap:14 }}><div style={{ width:52,height:52,borderRadius:12,background:"rgba(0,163,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center" }}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" strokeWidth="2"><path d="M1 7h4v10H1zM5 9h2.5v6H5zM7.5 11h9v2H7.5zM16.5 9h2.5v6H16.5zM19 7h4v10H19z"/></svg></div><div style={{textAlign:"left"}}><p style={{ fontFamily:FONT,fontWeight:700,fontSize:15,color:"#fff",margin:"0 0 3px" }}>{workoutName}</p><p style={{ fontFamily:FONT,fontSize:12,color:"rgba(255,255,255,0.6)",margin:0 }}>{timeDisplay} · {location} · {style}</p></div></div></div><div style={{ width:"100%",opacity:v?1:0,transition:"opacity 0.5s ease 0.55s" }}><CTA label="LET'S GO" onClick={onFinish}/></div><p style={{ fontFamily:FONT,fontSize:12,color:"rgba(255,255,255,0.4)",marginTop:16 }}>Day 1 streak starts now</p></div></Shell>;
+  return <Shell bg="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" overlay="linear-gradient(180deg,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0.6) 40%,rgba(0,0,0,0.94) 100%)"><div style={{ flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"0 32px",textAlign:"center" }}><div style={{ width:100,height:100,borderRadius:"50%",background:"rgba(0,163,255,0.15)",border:`2.5px solid ${PRIMARY}`,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 28px",boxShadow:`0 0 50px rgba(0,163,255,0.4)`,opacity:v?1:0,transform:v?"scale(1)":"scale(0.6)",transition:"all 0.5s cubic-bezier(0.34,1.56,0.64,1)" }}><VTRXLogo size={44}/></div><div style={{ opacity:v?1:0,transform:v?"translateY(0)":"translateY(20px)",transition:"all 0.5s ease 0.25s" }}><div style={{ fontFamily:FONT,fontWeight:900,fontSize:26,color:"#fff",marginBottom:10,lineHeight:1.2 }}>Your Profile is Ready!</div><div style={{ fontFamily:FONT,fontSize:14,color:"rgba(255,255,255,0.65)",lineHeight:1.65,marginBottom:32 }}>VTRX has built your personalised training plan, meal of the day and first workout all based on your answers.</div></div><div style={{ width:"100%",background:"rgba(0,163,255,0.12)",border:"1.5px solid rgba(0,163,255,0.4)",borderRadius:20,padding:"20px 22px",marginBottom:28,opacity:v?1:0,transform:v?"translateY(0)":"translateY(20px)",transition:"all 0.5s ease 0.4s" }}><p style={{ fontFamily:FONT,fontWeight:700,fontSize:11,color:PRIMARY,letterSpacing:2,marginBottom:14 }}>YOUR FIRST WORKOUT IS READY</p><div style={{ display:"flex",alignItems:"center",gap:14 }}><div style={{ width:52,height:52,borderRadius:12,background:"rgba(0,163,255,0.2)",display:"flex",alignItems:"center",justifyContent:"center" }}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" strokeWidth="2"><path d="M1 7h4v10H1zM5 9h2.5v6H5zM7.5 11h9v2H7.5zM16.5 9h2.5v6H16.5zM19 7h4v10H19z"/></svg></div><div style={{textAlign:"left"}}><p style={{ fontFamily:FONT,fontWeight:700,fontSize:15,color:"#fff",margin:"0 0 3px" }}>{workoutName}</p><p style={{ fontFamily:FONT,fontSize:12,color:"rgba(255,255,255,0.6)",margin:0 }}>{timeDisplay} · {location} · {style}</p></div></div></div><div style={{ width:"100%",opacity:v?1:0,transition:"opacity 0.5s ease 0.55s" }}><CTA label="LET'S GO" onClick={onFinish}/></div><p style={{ fontFamily:FONT,fontSize:12,color:"rgba(255,255,255,0.4)",marginTop:16 }}>Day 1 streak starts now</p></div></Shell>;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -5177,12 +5177,12 @@ const RECORDS = [
 // ── HISTORY ──────────────────────────────────────────────────────────────────
 const HISTORY = [
   { date:"May 14", name:"Upper Body Strength", type:"strength", duration:45, vol:"2,300kg", cal:340 },
-  { date:"May 12", name:"HIIT Cardio Burn",    type:"cardio",   duration:30, vol:"—",        cal:280 },
+  { date:"May 12", name:"HIIT Cardio Burn",    type:"cardio",   duration:30, vol:"",        cal:280 },
   { date:"May 10", name:"Leg Day",             type:"strength", duration:50, vol:"3,100kg", cal:380 },
   { date:"May 8",  name:"Push Day",            type:"strength", duration:45, vol:"2,500kg", cal:320 },
-  { date:"May 6",  name:"Full Body HIIT",      type:"hiit",     duration:35, vol:"—",        cal:420 },
+  { date:"May 6",  name:"Full Body HIIT",      type:"hiit",     duration:35, vol:"",        cal:420 },
   { date:"May 3",  name:"Upper Body Strength", type:"strength", duration:45, vol:"2,200kg", cal:340 },
-  { date:"May 1",  name:"HIIT Cardio Burn",    type:"cardio",   duration:30, vol:"—",        cal:280 },
+  { date:"May 1",  name:"HIIT Cardio Burn",    type:"cardio",   duration:30, vol:"",        cal:280 },
   { date:"Apr 29", name:"Leg Day",             type:"strength", duration:50, vol:"3,000kg", cal:380 },
 ];
 
@@ -5528,7 +5528,7 @@ function WorkoutHistoryPage({ onBack, onUpgrade }) {
             </div>
             <div style={{ textAlign:"right" }}>
               <TypeBadge type={h.type} small/>
-              {h.vol!=="—"&&<div style={{ fontFamily:FONT,fontSize:11,color:"#444",marginTop:4 }}>{h.vol}</div>}
+              {h.vol!==""&&<div style={{ fontFamily:FONT,fontSize:11,color:"#444",marginTop:4 }}>{h.vol}</div>}
             </div>
           </div>
         ))}
@@ -5667,8 +5667,8 @@ function PersonalRecordsPage({ onBack }) {
   const filtered = records.filter(r => r.exerciseName.toLowerCase().includes(search.toLowerCase()));
   const rec      = selected ? records.find(r => r.exerciseName === selected) : null;
 
-  const fmtWeight = (w) => w ? `${w} lbs` : '—';
-  const fmtDate   = (d) => d ? new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—';
+  const fmtWeight = (w) => w ? `${w} lbs` : '';
+  const fmtDate   = (d) => d ? new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '';
 
   return (
     <div style={{ position:"absolute",inset:0,background:BG,display:"flex",flexDirection:"column" }}>
@@ -5747,7 +5747,7 @@ function PersonalRecordsPage({ onBack }) {
                   <div style={{ fontFamily:FONT,fontWeight:700,fontSize:11,color:"#444",letterSpacing:1,marginBottom:14 }}>STATS</div>
                   {[
                     {lbl:"Personal Best",  val:fmtWeight(rec.weight), c:color},
-                    {lbl:"Best Reps",      val:rec.reps ? `${rec.reps} reps` : '—', c:"#fff"},
+                    {lbl:"Best Reps",      val:rec.reps ? `${rec.reps} reps` : '', c:"#fff"},
                     {lbl:"Last Achieved",  val:fmtDate(rec.achievedAt), c:"#fff"},
                   ].map((s,i,arr)=>(
                     <div key={i} style={{ display:"flex",justifyContent:"space-between",alignItems:"center",paddingBottom:i<arr.length-1?12:0,borderBottom:i<arr.length-1?`1px solid ${BORDER}`:0,marginBottom:i<arr.length-1?12:0 }}>
@@ -6436,7 +6436,7 @@ function WeightsHub({ onLogout=null, onNavigate=null, weekPlanSessions=[], onSwa
                         </div>
                       </div>
                       <div style={{ fontFamily:FONT,fontSize:13,color:"#777",lineHeight:1.6 }}>
-                        A new workout will be generated for <span style={{ color:"#fff",fontWeight:700 }}>{getDayLabel(replaceEntry)}</span> using your fitness level, goal, and available equipment. Max 5 exercises.
+                        A new workout will be generated for <span style={{ color:"#fff",fontWeight:700 }}>{getDayLabel(replaceEntry)}</span> using your fitness level, goal and available equipment. Max 5 exercises.
                       </div>
                     </div>
                     <div style={{ display:"flex",gap:10 }}>
@@ -6488,13 +6488,13 @@ function WeightsHub({ onLogout=null, onNavigate=null, weekPlanSessions=[], onSwa
                     name,
                     color,
                     bg:    `${color}22`,
-                    val:   r.weight ? `${r.weight} lbs` : (r.reps ? `${r.reps} reps` : "—"),
+                    val:   r.weight ? `${r.weight} lbs` : (r.reps ? `${r.reps} reps` : ""),
                     when:  r.achievedAt ? new Date(r.achievedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : null,
                   };
                 })
               : RECORDS.slice(0,3).map((r,i)=>{
                   const color = getPRColor(r.name, i);
-                  return { name:r.name, color, bg:`${color}22`, val:"—", when:null };
+                  return { name:r.name, color, bg:`${color}22`, val:"", when:null };
                 });
             return displayPRs.map((r,i)=>(
               <div key={i} onClick={()=>setSubPage("records")} style={{ background:CARD2,borderRadius:14,padding:"14px 16px",marginBottom:i<displayPRs.length-1?10:0,display:"flex",alignItems:"center",gap:14,cursor:"pointer" }}>
@@ -6504,7 +6504,7 @@ function WeightsHub({ onLogout=null, onNavigate=null, weekPlanSessions=[], onSwa
                   <div style={{ fontFamily:FONT,fontSize:12,color:"#888888" }}>{hasPRs ? "Personal Best" : "No record yet"}</div>
                 </div>
                 <div style={{ textAlign:"right" }}>
-                  <div style={{ fontFamily:FONT,fontWeight:900,fontSize:17,color:r.val==="—"?"#555":r.color }}>{r.val}</div>
+                  <div style={{ fontFamily:FONT,fontWeight:900,fontSize:17,color:r.val===""?"#555":r.color }}>{r.val}</div>
                   {r.when && <div style={{ fontFamily:FONT,fontSize:11,color:"#444",marginTop:2 }}>{r.when}</div>}
                 </div>
               </div>
@@ -7307,7 +7307,7 @@ function ChangeEmailPage({ onBack }) {
   return (
     <SubShell title="CHANGE EMAIL" onBack={onBack}>
       <div style={{ background:"#ffffff",borderRadius:20,border:"1px solid #e8e8e8",padding:"20px",marginBottom:14 }}>
-        <div style={{ fontFamily:FONT,fontSize:13,color:"#888888",marginBottom:18,lineHeight:1.5 }}>Current: <span style={{ color:PRIMARY,fontWeight:600 }}>{user?.email || "—"}</span></div>
+        <div style={{ fontFamily:FONT,fontSize:13,color:"#888888",marginBottom:18,lineHeight:1.5 }}>Current: <span style={{ color:PRIMARY,fontWeight:600 }}>{user?.email || ""}</span></div>
         <DarkInput label="NEW EMAIL" value={newEmail} onChange={setNewEmail} type="email" placeholder="Enter new email address"/>
         <DarkInput label="CONFIRM NEW EMAIL" value={confirm} onChange={setConfirm} type="email" placeholder="Confirm new email address"/>
         {confirm&&!match&&<div style={{ fontFamily:FONT,fontSize:12,color:"#EF4444",marginBottom:8,marginTop:-8 }}>Emails do not match</div>}
@@ -7577,7 +7577,7 @@ function CancelSubscriptionPage({ onBack }) {
           <div style={{ background:"#1c0c0c",border:"1px solid #EF444433",borderRadius:20,padding:"24px 20px",textAlign:"center",marginBottom:20 }}>
             <div style={{ width:64,height:64,borderRadius:"50%",background:"#EF444422",border:"1px solid #EF444455",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 12px" }}><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
             <div style={{ fontFamily:FONT,fontWeight:800,fontSize:18,color:"#fff",marginBottom:8 }}>We're sorry to see you go</div>
-            <div style={{ fontFamily:FONT,fontSize:14,color:"#888888",lineHeight:1.65 }}>Cancelling will end your Premium access at the end of your current billing period. You'll lose access to AI summaries, unlimited videos, and your meal plans.</div>
+            <div style={{ fontFamily:FONT,fontSize:14,color:"#888888",lineHeight:1.65 }}>Cancelling will end your Premium access at the end of your current billing period. You'll lose access to AI summaries, unlimited videos and your meal plans.</div>
           </div>
           <div style={{ background:"rgba(255,255,255,0.05)",borderRadius:20,border:`1px solid ${BORDER}`,padding:"18px",marginBottom:16 }}>
             <div style={{ fontFamily:FONT,fontWeight:700,fontSize:13,color:"#888888",marginBottom:14 }}>BEFORE YOU GO, YOU'LL LOSE:</div>
@@ -8104,7 +8104,7 @@ function AccountSettingsPage({ onBack, onLogout }) {
               const hNum = parseFloat(user.height);
               const hDisp = hIsLegacyFt ? user.height : ((!isNaN(hNum) && hNum >= 50) ? cmToDisplay(hNum, hu) : "");
               const hUnit = hIsLegacyFt ? "ft" : hu;
-              return [{lbl:"Age",val:user.age ? `${user.age} yrs` : "—"},{lbl:"Gender",val:user.gender||"—"},{lbl:"Weight",val:wDisp ? `${wDisp} ${wu}` : "—"},{lbl:"Height",val:hDisp ? `${hDisp} ${hUnit}` : "—"}];
+              return [{lbl:"Age",val:user.age ? `${user.age} yrs` : ""},{lbl:"Gender",val:user.gender||""},{lbl:"Weight",val:wDisp ? `${wDisp} ${wu}` : ""},{lbl:"Height",val:hDisp ? `${hDisp} ${hUnit}` : ""}];
             })().map((s,i)=>(
               <div key={i} style={{ padding:"6px 0" }}>
                 <div style={{ fontFamily:FONT,fontSize:12,color:"#aaa",marginBottom:3 }}>{s.lbl}</div>
@@ -8426,7 +8426,7 @@ function SupportPage({ onBack }) {
           {[
             {q:"How do I reset my password?", a:"Go to the Login screen and tap Forgot Password. Enter your email and we will send you a reset link."},
             {q:"How does the meal swap work?", a:"On the home page, tap Not feeling this? to swap your Meal of the Day. You can swap up to 2 times per day."},
-            {q:"How do I log a workout?", a:"Tap the Workouts tab, select your session, and tap Start Workout. Complete your sets and tap the checkmark to finish."},
+            {q:"How do I log a workout?", a:"Tap the Workouts tab, select your session and tap Start Workout. Complete your sets and tap the checkmark to finish."},
             {q:"What is Streak Freeze?", a:"Streak Freeze protects your streak if you miss a day. Free users get 1 freeze per month, Premium users get 3. Tap the snowflake icon in the top right of your home screen."},
             {q:"How do I upgrade to Premium?", a:"Go to Profile > Account Settings > Upgrade Plan to view plans and start your 1-month free trial."},
             {q:"Can I change my workout preferences?", a:"Yes, go to Profile > Fitness Preferences to update your goals, experience level, equipment and days per week."},
@@ -9593,10 +9593,10 @@ function NutritionHub({ onBack, energyKey, onLogout }) {
                             return (
                               <div style={{ display:"flex",gap:6,marginBottom:14 }}>
                                 {[
-                                  {l:"Calories", v: macroCalories ?? "—", u:"kcal", c:"#FF6B35"},
-                                  {l:"Protein",  v: todayMacros.protein ?? "—", u:"g", c:PRIMARY},
-                                  {l:"Carbs",    v: todayMacros.carbs   ?? "—", u:"g", c:"#F59E0B"},
-                                  {l:"Fat",      v: todayMacros.fat     ?? "—", u:"g", c:"#A855F7"},
+                                  {l:"Calories", v: macroCalories ?? "", u:"kcal", c:"#FF6B35"},
+                                  {l:"Protein",  v: todayMacros.protein ?? "", u:"g", c:PRIMARY},
+                                  {l:"Carbs",    v: todayMacros.carbs   ?? "", u:"g", c:"#F59E0B"},
+                                  {l:"Fat",      v: todayMacros.fat     ?? "", u:"g", c:"#A855F7"},
                                 ].map(m=>(
                                   <div key={m.l} style={{ flex:1,background:"rgba(255,255,255,0.06)",borderRadius:10,padding:"8px 4px",textAlign:"center" }}>
                                     <div style={{ fontFamily:FONT,fontWeight:800,fontSize:14,color:m.c }}>{m.v}</div>
@@ -9947,7 +9947,7 @@ function NutritionHub({ onBack, energyKey, onLogout }) {
                         style={{ flexShrink:0,width:44,textAlign:"center",padding:"8px 4px",borderRadius:12,background:i===selectedDay?PRIMARY:"transparent",cursor:"pointer",transition:"background 0.2s" }}>
                         <div style={{ fontFamily:FONT,fontSize:10,fontWeight:700,color:i===selectedDay?"#fff":"#888",marginBottom:4 }}>{d}</div>
                         <div style={{ fontFamily:FONT,fontSize:12,fontWeight:800,color:i===selectedDay?"#fff":"#555" }}>
-                          {aiNutritionPlan.week?.[AI_PLAN_DAYS[i]]?.day_total_calories ? `${Math.round(aiNutritionPlan.week[AI_PLAN_DAYS[i]].day_total_calories)}` : '—'}
+                          {aiNutritionPlan.week?.[AI_PLAN_DAYS[i]]?.day_total_calories ? `${Math.round(aiNutritionPlan.week[AI_PLAN_DAYS[i]].day_total_calories)}` : ''}
                         </div>
                         {i===selectedDay&&<div style={{ fontFamily:FONT,fontSize:8,color:"rgba(255,255,255,0.7)" }}>cal</div>}
                       </div>
@@ -10224,7 +10224,7 @@ function TrialEndedBanner({ onUpgrade }) {
             Your free trial has ended
           </div>
           <div style={{ fontFamily:"Montserrat,sans-serif",fontSize:12,color:"#888",lineHeight:1.5,marginBottom:10 }}>
-            You had AI coaching after every workout, full meal planning, and complete history. Keep all of it for $9.99/month.
+            You had AI coaching after every workout, full meal planning and complete history. Keep all of it for $9.99/month.
           </div>
           <div style={{ display:"flex",gap:8 }}>
             <button onClick={onUpgrade}
@@ -10506,9 +10506,9 @@ function MyPlanPage({ onBack, onNavigate, onPlanChanged }) {
               const normEx      = normaliseExercise({ ...ex, muscles: ex.muscleGroup, restSecs: ex.restSeconds });
               const isEx        = expandedEx===i;
               const vUrl        = exVideos[ex.name];
-              const repsDisplay = ex.isTimedExercise ? `${ex.durationSecs ?? 30}s` : `${normEx.reps ?? '—'} reps`;
+              const repsDisplay = ex.isTimedExercise ? `${ex.durationSecs ?? 30}s` : `${normEx.reps ?? ''} reps`;
               const repsLabel   = ex.isTimedExercise ? 'TIME' : 'REPS';
-              const repsValue   = ex.isTimedExercise ? `${ex.durationSecs ?? 30}s` : (normEx.reps ?? '—');
+              const repsValue   = ex.isTimedExercise ? `${ex.durationSecs ?? 30}s` : (normEx.reps ?? '');
               const muscle      = (normEx.muscles||'').split('_').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
               return (
                 <div key={i} style={{ background:CARD,borderRadius:14,marginBottom:8,border:`1.5px solid ${isEx?PRIMARY:BORDER}`,overflow:"hidden",transition:"border-color 0.18s" }}>
@@ -10906,7 +10906,7 @@ function Dashboard({ userProfile, onNavigate, scrollRef, mealIdx=0, setMealIdx, 
             <div style={{ fontFamily:FONT,fontWeight:700,fontSize:10,color:"rgba(255,255,255,0.85)",letterSpacing:2 }}>QUOTE OF THE DAY</div>
           </div>
           <div style={{ fontFamily:FONT,fontWeight:600,fontSize:13.5,color:"#fff",lineHeight:1.6,marginBottom:7 }}>"{quote.text}"</div>
-          <div style={{ fontFamily:FONT,fontSize:11.5,color:"rgba(255,255,255,0.72)" }}>— {quote.author}</div>
+          <div style={{ fontFamily:FONT,fontSize:11.5,color:"rgba(255,255,255,0.72)" }}>{quote.author}</div>
         </div>
 
         {/* AI SUMMARY CARD */}
@@ -10953,8 +10953,8 @@ function Dashboard({ userProfile, onNavigate, scrollRef, mealIdx=0, setMealIdx, 
             <div style={{ display:"flex",flex:1,justifyContent:"space-around",alignItems:"center" }}>
               {[
                 {v:`${workoutDays}/${daysPerWeek}`,l:"Workout Days",c:"#FF6B35"},
-                {v:weeklyAvgCal!==null?weeklyAvgCal:"—",l:"Avg Calories",c:"#EF4444"},
-                {v:weeklyAvgMin!==null?weeklyAvgMin:"—",l:"Avg Minutes",c:"#22C55E"},
+                {v:weeklyAvgCal!==null?weeklyAvgCal:"",l:"Avg Calories",c:"#EF4444"},
+                {v:weeklyAvgMin!==null?weeklyAvgMin:"",l:"Avg Minutes",c:"#22C55E"},
               ].map((s,i)=>(
                 <div key={i} style={{ textAlign:"center" }}>
                   <div style={{ fontFamily:FONT,fontWeight:900,fontSize:28,color:s.c,lineHeight:1 }}>{s.v}</div>
