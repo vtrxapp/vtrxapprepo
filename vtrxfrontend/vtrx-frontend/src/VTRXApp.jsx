@@ -10763,6 +10763,7 @@ function Dashboard({ userProfile, onNavigate, scrollRef, mealIdx=0, setMealIdx, 
   const [showMood, setShowMood]   = useState(false);
   const [showNotifs, setShowNotifs]   = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [activeTab, setActiveTab] = useState("home"); // home, workouts, discover, progress, profile
   const hasUnread = notifCount > 0;
   const [freezeStatus, setFreezeStatus] = useState(null); // { available, cap, refillsOn, frozenToday, frozenDates }
   const [showFreezeSheet, setShowFreezeSheet] = useState(false);
