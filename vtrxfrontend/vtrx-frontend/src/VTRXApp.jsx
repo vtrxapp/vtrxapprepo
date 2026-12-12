@@ -32,6 +32,16 @@ const DEMO_MODE = false;
 // that never fires underneath a visitor who was never signed in to begin with.
 const PUBLIC_DEMO = true;
 
+// Demo exercise videos (YouTube IDs), keyed by exercise name lowercased with
+// non-letters stripped so "Pull-Ups", "pull ups" and "Pullups" all match.
+const DEMO_EXERCISE_VIDEOS = {
+  benchpress:    "SCVCLChPQFY",
+  backsquat:     "QmZAiBqPvZw",
+  deadlift:      "1ZXobu7JvvE",
+  pullups:       "HRV5YKKaeVw",
+  overheadpress: "5yWaNOvgFCM",
+};
+
 // ── API Helper ────────────────────────────────────────────────────────────────
 const apiCall = async (endpoint, options = {}) => {
   // Demo/preview mode — no backend configured, return mock success.
@@ -82,6 +92,11 @@ const apiCall = async (endpoint, options = {}) => {
     if (endpoint === "/users/mood")          return { success:true };
     if (endpoint === "/workouts/log")        return { success:true, data:{ workoutLog:{ id:`demo-log-${Date.now()}` } } };
     if (endpoint === "/ai/onboarding-analysis") return { success:true, data:{ workoutSummary:"Your training program is perfectly aligned with your 'Build Muscle' goal. With 5 days per week at intermediate level, you're hitting the sweet spot for hypertrophy. Your Upper Body Strength and Pull Day sessions target all major muscle groups effectively. The HIIT Cardio and rest days ensure adequate recovery. Your 7-day streak shows excellent consistency keep this momentum and you'll achieve visible results within 4-6 weeks.", nutritionSummary:"Your nutrition plan is excellently structured for muscle building. At 1,650 calories daily with 119g protein, you're hitting the macros perfectly for your 5-day training split. The balance of protein (29%), carbs (36%) and fat (29%) supports both performance and recovery. Your meals are nutrient-dense and practical Greek yogurt bowls for quick protein, grilled chicken salads for variety and salmon for omega-3s. Keep logging meals for 2 more weeks to dial in portion sizes, then you'll be on autopilot." } };
+    if (endpoint.startsWith("/workouts/exercise-video")) {
+      let nm = ""; try { nm = decodeURIComponent(endpoint.split("name=")[1] || ""); } catch (_e) {}
+      const id = DEMO_EXERCISE_VIDEOS[nm.toLowerCase().replace(/[^a-z]/g, "")];
+      return { success:true, data: id ? { videoUrl:`https://www.youtube.com/watch?v=${id}` } : {} };
+    }
     return { success:true, data:{} };
   }
   const { skipAuthRedirect, ...fetchOptions } = options;
@@ -1713,6 +1728,27 @@ function SwipeableSet({ set:s, index:i, activeSet, onUpdate, onComplete, onDelet
 // Full-featured HTML5 video player with seek, fullscreen, PiP, speed control,
 // ±10s / +30s jumps, progress tracking, and a "no video" placeholder state.
 // ─────────────────────────────────────────────────────────────────────────────
+const youtubeId = (u) => {
+  const m = typeof u === "string" && u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? m[1] : null;
+};
+
+function YouTubeEmbed({ id, title, height = 210 }) {
+  return (
+    <div style={{ position:'relative', width:'100%', height, background:'#000', overflow:'hidden' }}>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&modestbranding=1`}
+        title={title ? `${title} demo` : "Exercise demo"}
+        loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+        style={{ position:'absolute', inset:0, width:'100%', height:'100%', border:0 }}
+      />
+    </div>
+  );
+}
+
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
 const VideoPlayer = forwardRef(function VideoPlayer({ videoUrl, hlsUrl = null, thumbnailUrl, exerciseName, onProgress, onVideoComplete, initialPositionSecs = 0, fillContainer = false, onPortraitDetected, videoUrlLoading = false, portraitMode = false }, ref) {
@@ -1964,6 +2000,9 @@ const VideoPlayer = forwardRef(function VideoPlayer({ videoUrl, hlsUrl = null, t
       </div>
     );
   }
+
+  const ytId = youtubeId(videoUrl);
+  if (ytId) return <YouTubeEmbed id={ytId} title={exerciseName} height={fillContainer ? '100%' : 210}/>;
 
   const playerHeight = fillContainer ? '100%' : (isFullscreen ? '100vh' : 210);
 
@@ -10538,7 +10577,9 @@ function MyPlanPage({ onBack, onNavigate, onPlanChanged }) {
                       </div>
                       {vUrl&&(
                         <div style={{ borderRadius:12,overflow:"hidden",marginTop:4 }}>
-                          <video src={vUrl} controls playsInline style={{ width:"100%",maxHeight:190,objectFit:"cover",borderRadius:12 }}/>
+                          {youtubeId(vUrl)
+                            ? <YouTubeEmbed id={youtubeId(vUrl)} title={ex.name} height={190}/>
+                            : <video src={vUrl} controls playsInline style={{ width:"100%",maxHeight:190,objectFit:"cover",borderRadius:12 }}/>}
                         </div>
                       )}
                     </div>
