@@ -12340,9 +12340,14 @@ function VTRXApp() {
             // click on a target="_blank" link doesn't count. Try anyway (free
             // when it works), then fall back to navigating back to whatever
             // linked here (the landing page), which always works.
-            window.close();
-            if (document.referrer) window.location.href = document.referrer;
-            else window.history.back();
+            // When embedded in the iPhone mockup, act on the top window:
+            // this frame's referrer is the mockup page itself, so navigating
+            // here would nest another phone inside the phone.
+            let w = window;
+            try { if (window.top && window.top !== window) w = window.top; } catch (e) {}
+            w.close();
+            if (w.document.referrer) w.location.href = w.document.referrer;
+            else w.history.back();
           }}
           aria-label="Exit demo"
           style={{

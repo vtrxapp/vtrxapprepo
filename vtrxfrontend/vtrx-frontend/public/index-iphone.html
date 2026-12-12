@@ -61,92 +61,6 @@
       border: none;
     }
 
-    .device-status-bar {
-      position: absolute;
-      top: 8px;
-      left: 0;
-      right: 0;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      z-index: 15;
-      font-size: 12px;
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      z-index: 20;
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .close-btn:hover {
-      background: rgba(0, 0, 0, 0.8);
-      border-color: rgba(255, 255, 255, 0.6);
-    }
-
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .status-right {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .info-panel {
-      position: absolute;
-      bottom: 30px;
-      left: 20px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      z-index: 5;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .info-panel h3 {
-      color: #fff;
-      font-size: 14px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .info-panel p {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .info-panel a {
-      color: #0A9FFF;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
     @media (max-width: 450px) {
       .device-frame {
         width: 100%;
@@ -159,7 +73,6 @@
 </head>
 <body>
   <div class="device-frame">
-    <button class="close-btn" onclick="window.location.href='/';">✕</button>
     <div class="device-screen">
       <iframe src="/index.html"></iframe>
     </div>
