@@ -58,7 +58,7 @@ const apiCall = async (endpoint, options = {}) => {
     if (endpoint === "/auth/me")             return { success:true, data:{ user:{ id:"demo", name:"Demo User", email:"demo@vtrx.app", isPremium:false, streakDays:7, goal:"Build Muscle", fitnessLevel:"Intermediate", daysPerWeek:5, weight:"180.8", height:"180", gender:"Male" } } };
     if (endpoint === "/users/profile")       return { success:true, data:{ user:{ id:"demo", name:"Demo User", streakDays:7, goal:"Build Muscle", fitnessLevel:"Intermediate", daysPerWeek:5, weight:"180.8", height:"180", gender:"Male", workoutsTotal:12 } } };
     if (endpoint === "/workouts/active-plan") return { success:true, data:{ planId:"demo-plan-1", weekNumber:1, plan:{ weeks:[{ sessions:[
-      { sessionName:"Upper Body Strength", durationMins:45, isRestDay:false, exercises:[ {name:"Bench Press",sets:4,reps:"8-10"}, {name:"Bent-Over Row",sets:4,reps:"8-10"}, {name:"Overhead Press",sets:3,reps:"10-12"} ] },
+      { sessionName:"Full Body Strength", durationMins:60, isRestDay:false, exercises:[ {name:"Bench Press",sets:4,reps:"8-10"}, {name:"Back Squat",sets:4,reps:"6-8"}, {name:"Deadlift",sets:3,reps:"5-6"}, {name:"Pull-Ups",sets:3,reps:"6-10"}, {name:"Overhead Press",sets:3,reps:"10-12"} ] },
       { sessionName:"Lower Body Power",    durationMins:50, isRestDay:false, exercises:[ {name:"Back Squat",sets:4,reps:"6-8"}, {name:"Romanian Deadlift",sets:3,reps:"8-10"}, {name:"Walking Lunges",sets:3,reps:"12"} ] },
       { sessionName:"Rest Day",            durationMins:0,  isRestDay:true,  exercises:[] },
       { sessionName:"HIIT Cardio",         durationMins:30, isRestDay:false, exercises:[ {name:"Kettlebell Swings",sets:5,reps:"20"}, {name:"Burpees",sets:5,reps:"15"} ] },
