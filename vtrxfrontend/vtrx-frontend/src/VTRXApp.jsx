@@ -1681,13 +1681,13 @@ function SwipeableSet({ set:s, index:i, activeSet, onUpdate, onComplete, onDelet
           </div>
           {!isTimed && (
             <div style={{ flex:1 }}>
-              <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5 }}>Weight (lbs)</div>
+              <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5,height:14,lineHeight:"14px",whiteSpace:"nowrap" }}>Weight</div>
               <input type="text" inputMode="decimal" pattern="[0-9]*\.?[0-9]*" placeholder="" value={s.weight} onChange={e=>onUpdate("weight",e.target.value)} disabled={s.done}
                 style={{ width:"100%",background:s.done?"rgba(34,197,94,0.08)":"rgba(255,255,255,0.06)",border:`1px solid ${s.done?"#22C55E33":i===activeSet?`${PRIMARY}55`:"#2a2a2a"}`,borderRadius:10,padding:"10px 12px",fontFamily:FONT,fontWeight:700,fontSize:16,color:s.done?"#22C55E":"#fff",outline:"none",textAlign:"center" }}/>
             </div>
           )}
           <div style={{ flex:1 }}>
-            <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5 }}>{isTimed ? "Duration (sec)" : "Reps"}</div>
+            <div style={{ fontFamily:FONT,fontSize:10,color:"#888888",marginBottom:4,letterSpacing:0.5,height:14,lineHeight:"14px",whiteSpace:"nowrap" }}>{isTimed ? "Duration (sec)" : "Reps"}</div>
             {isTimed ? (
               <div style={{ display:"flex",alignItems:"center",gap:6 }}>
                 <input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="" value={s.reps} onChange={e=>onUpdate("reps",e.target.value)} disabled={s.done || timerRunning}
@@ -2217,6 +2217,20 @@ const EXERCISE_INSTRUCTIONS_MAP = {
   "jump squat":["Stand feet shoulder-width apart, toes slightly out","Descend into a squat until thighs reach parallel, arms swinging back","Explode upward through the balls of your feet, leaving the floor","Land softly with knees slightly bent to absorb the impact","Immediately descend into the next squat rep"],
 };
 
+// Names the lookup below can't reach on its own ("Back Squat" shares one word
+// with "barbell squat"; "Pull-Ups" normalises to "pull ups", not "pull up").
+EXERCISE_INSTRUCTIONS_MAP["back squat"] = EXERCISE_INSTRUCTIONS_MAP["barbell squat"];
+EXERCISE_INSTRUCTIONS_MAP["pull ups"]   = EXERCISE_INSTRUCTIONS_MAP["pull up"];
+
+// Per-exercise Smart Tips, keyed by name lowercased with non-letters stripped.
+const EXERCISE_TIPS = {
+  benchpress:    { rest:"2–3 minutes between heavy sets",  focus:"Lower the bar to mid-chest with control, elbows about 45°",  tip:"Feet flat, shoulder blades pinched back, and use a spotter or safety arms", beginner:"Start with just the bar and add weight in small steps" },
+  backsquat:     { rest:"2–3 minutes between heavy sets",  focus:"Brace your core and keep your chest tall as you sit back and down", tip:"Knees track over your toes and you drive up through your whole foot", beginner:"Start with bodyweight or an empty bar and set the safety bars" },
+  deadlift:      { rest:"2–3 minutes between heavy sets",  focus:"Keep the bar close and your back flat as you push the floor away", tip:"Take a big breath and brace before every rep, then reset between reps", beginner:"Start light and film your setup to check your back stays neutral" },
+  pullups:       { rest:"90 seconds to 2 minutes between sets", focus:"Start from a dead hang and pull your chest toward the bar", tip:"Drive your elbows down and back, and avoid swinging", beginner:"Use a resistance band or assisted machine, or lower yourself slowly" },
+  overheadpress: { rest:"2 minutes between sets",          focus:"Press the bar in a straight line with ribs down and glutes tight", tip:"Squeeze your glutes and brace so you don't lean back", beginner:"Start with an empty bar or light dumbbells" },
+};
+
 function getExerciseInstructions(ex) {
   // 1. Use DB instructions if present
   if (ex.instructions) {
@@ -2472,11 +2486,12 @@ function ExercisePage({ exercise, onBack, onComplete, workoutElapsed=0, workoutF
 
   const instructions = getExerciseInstructions(ex);
 
+  const exTips = EXERCISE_TIPS[(ex.name || "").toLowerCase().replace(/[^a-z]/g, "")] || {};
   const aiTips = [
-    { icon:"clock", label:"Rest Time", value:"60–90 seconds between sets", color:"#00A3FF" },
-    { icon:"target", label:"Focus",     value:"Control the weight on the way down", color:"#22C55E" },
-    { icon:"muscle", label:"Tip",       value:"Keep your feet planted for stability", color:"#F97316" },
-    { icon:"lightbulb", label:"Beginner",  value:"Start light. Master form before adding weight", color:"#8B5CF6" },
+    { icon:"clock", label:"Rest Time", value: exTips.rest     || "60–90 seconds between sets", color:"#00A3FF" },
+    { icon:"target", label:"Focus",     value: exTips.focus    || "Control the weight on the way down", color:"#22C55E" },
+    { icon:"muscle", label:"Tip",       value: exTips.tip      || "Keep your feet planted for stability", color:"#F97316" },
+    { icon:"lightbulb", label:"Beginner",  value: exTips.beginner || "Start light. Master form before adding weight", color:"#8B5CF6" },
   ];
 
   const progressPct = (completedSets / sets.length) * 100;
