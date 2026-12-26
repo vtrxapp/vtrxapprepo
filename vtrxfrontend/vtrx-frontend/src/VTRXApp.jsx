@@ -708,20 +708,8 @@ const ONBOARDING_SLIDES = [
 // ─────────────────────────────────────────────────────────────────────────────
 // SHARED MICRO-COMPONENTS
 // ─────────────────────────────────────────────────────────────────────────────
-// Brand: "Gate" mark. Two gate leaves swinging open, the space between them is the V.
-// Palette: Ink #10130F, Signal lime #CDF83C, Stone #ECEDE8, Paper #FFFFFF. Font: Onest.
-const BRAND_LIME = "#CDF83C", BRAND_INK = "#10130F", BRAND_STONE = "#ECEDE8";
-function VTRXLogo({ size=20, left="#FFFFFF", right=BRAND_LIME }) {
-  const j = { strokeWidth:6, strokeLinejoin:"round" };
-  return (
-    <svg width={size} height={size*.9} viewBox="0 4 100 90" fill="none" role="img" aria-label="VTRX">
-      <polygon points="5,10 37,28 43,88 5,42" fill={left} stroke={left} {...j}/>
-      <polygon points="95,10 63,28 57,88 95,42" fill={right} stroke={right} {...j}/>
-    </svg>
-  );
-}
-function VTRXWordmark({ size=26, color="#FFFFFF", style }) {
-  return <div style={{ fontFamily:"'Onest','Montserrat',sans-serif", fontWeight:800, fontSize:size, color, letterSpacing:"-0.03em", lineHeight:1, ...style }}>vtrx</div>;
+function VTRXLogo({ size=20 }) {
+  return <svg width={size} height={size*.85} viewBox="0 0 100 85" fill="none"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0" fill={PRIMARY}/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30" fill={PRIMARY} opacity=".7"/></svg>;
 }
 
 function BackHeader({ title, right, onBack }) {
@@ -3531,7 +3519,7 @@ function OnboardSlide({ slide, isActive }) {
       <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", padding: "0 28px" }}>
         <div style={{ paddingTop: 66, display: "flex", flexDirection: "column", alignItems: "center", gap: 5, animation: rdy ? "fadeDown 0.5s ease 0.1s both" : "none" }}>
           <VTRXLogo size={50} />
-          <VTRXWordmark size={30} style={{ marginTop:4 }}/>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 26, color: PRIMARY, letterSpacing: 4 }}>VTRX</div>
           <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 10, color: "rgba(255,255,255,0.82)", letterSpacing: 3.5 }}>UNLOCK YOUR FULL POTENTIAL</div>
         </div>
         <div style={{ flex: 1 }} />
@@ -4195,7 +4183,7 @@ function LoginScreen({ onLogin, onSignUp, onForgot }) {
       {/* Logo header */}
       <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", paddingTop:50 }}>
         <VTRXLogo size={50}/>
-        <VTRXWordmark size={32} style={{ marginTop:12, marginBottom:8 }}/>
+        <div style={{ fontFamily:FONT, fontWeight:900, fontSize:28, color:PRIMARY, letterSpacing:5, marginTop:10, marginBottom:4 }}>VTRX</div>
         <div style={{ fontFamily:FONT, fontWeight:600, fontSize:10, color:"rgba(255,255,255,0.8)", letterSpacing:3 }}>WELCOME BACK</div>
       </div>
 
@@ -4406,7 +4394,7 @@ function SignUpScreen({ onContinue, onBack, onLogin }) {
       {/* Logo header */}
       <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", paddingTop:50 }}>
         <VTRXLogo size={50}/>
-        <VTRXWordmark size={32} style={{ marginTop:12, marginBottom:8 }}/>
+        <div style={{ fontFamily:FONT, fontWeight:900, fontSize:28, color:PRIMARY, letterSpacing:5, marginTop:10, marginBottom:4 }}>VTRX</div>
         <div style={{ fontFamily:FONT, fontWeight:600, fontSize:10, color:"rgba(255,255,255,0.8)", letterSpacing:3 }}>UNLEASH YOUR FULL POTENTIAL</div>
       </div>
 
@@ -10925,7 +10913,7 @@ function Dashboard({ userProfile, onNavigate, scrollRef, mealIdx=0, setMealIdx, 
         <div style={{ display:"flex",alignItems:"center",gap:10 }}>
           <VTRXLogo size={22}/>
           <div>
-            <VTRXWordmark size={20}/>
+            <div style={{ fontFamily:FONT,fontWeight:900,fontSize:17,color:PRIMARY,letterSpacing:3 }}>VTRX</div>
             <div style={{ fontFamily:FONT,fontWeight:500,fontSize:9.5,color:"#666",letterSpacing:0.3,marginTop:-1 }}>{greeting}, {displayName}</div>
           </div>
         </div>
@@ -11230,7 +11218,9 @@ function SplashScreen() {
         opacity: visible ? 1 : 0, transform: visible ? "scale(1)" : "scale(0.88)",
         transition:"opacity 0.6s ease, transform 0.6s ease" }}>
         <VTRXLogo size={64}/>
-        <VTRXWordmark size={40}/>
+        <div style={{ fontFamily:FONT, fontWeight:900, fontSize:28, color:PRIMARY, letterSpacing:8, lineHeight:1 }}>
+          VTRX
+        </div>
       </div>
     </div>
   );
