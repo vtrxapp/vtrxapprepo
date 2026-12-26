@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VTRX - iPhone Mockup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    .device-frame {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      background: #000;
+      border-radius: 60px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .device-frame::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 28px;
+      background: #000;
+      border-radius: 0 0 30px 30px;
+      z-index: 10;
+    }
+
+    .device-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      z-index: 1;
+    }
+
+    .device-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 450px) {
+      .device-frame {
+        width: 100%;
+        max-width: 390px;
+        height: auto;
+        aspect-ratio: 390 / 844;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="device-frame">
+    <div class="device-screen">
+      <iframe src="/index.html"></iframe>
+    </div>
+  </div>
+</body>
+</html>
