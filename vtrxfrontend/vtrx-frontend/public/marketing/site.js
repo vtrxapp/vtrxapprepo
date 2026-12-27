@@ -102,12 +102,18 @@
   liveBtn.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = APP; f.title = 'VTRX live demo'; f.loading = 'eager';
-    f.style.cssText = 'width:390px;height:844px;transform-origin:0 0;inset:0 auto auto 0';
-    const fit = () => { const s = liveScreen.clientWidth / 390; f.style.transform = `scale(${s})`; f.style.height = (liveScreen.clientHeight / s) + 'px'; };
+    f.style.cssText = 'width:390px;height:844px;transform-origin:0 0;border-radius:0';
+    /* Same insets as the screenshots: 4% sides, 7.2% top, 2.8% bottom */
+    const fit = () => {
+      const W = liveScreen.clientWidth, H = liveScreen.clientHeight, L = W * .04, T = H * .072;
+      const s = (W - 2 * L) / 390;
+      f.style.left = L + 'px'; f.style.top = T + 'px';
+      f.style.transform = `scale(${s})`; f.style.height = ((H - T - H * .028) / s) + 'px';
+    };
     liveScreen.innerHTML = ''; liveScreen.appendChild(f); fit(); addEventListener('resize', fit);
     /* The app's own "Exit demo" button would navigate this page away: cover it inside the frame */
     const guard = document.createElement('div');
-    guard.style.cssText = 'position:absolute;top:0;right:0;width:22%;height:9%;z-index:2';
+    guard.style.cssText = 'position:absolute;top:7.2%;right:4%;width:22%;height:8%;z-index:2';
     guard.setAttribute('aria-hidden', 'true'); liveScreen.appendChild(guard);
     appCard.classList.add('is-live');
     f.focus();
