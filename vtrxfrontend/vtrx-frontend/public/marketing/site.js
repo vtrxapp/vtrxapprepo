@@ -8,8 +8,24 @@
   const APP = location.protocol === 'file:' ? 'https://vtrxapp.vercel.app/' : '/';
   if (APP !== '/') $$('a[href="/"]').forEach(a => a.href = APP);
 
-  /* Logo, wordmark and first headline animate in once the page has painted */
-  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+  /* Intro screen (decided in the head script). The page's own entrance plays as it lifts away. */
+  const root = document.documentElement, intro = $('#intro');
+  const navLogo = $('.nav .logo');
+  const ready = () => { if (root.classList.contains('ready')) return; root.classList.add('ready'); navLogo.classList.add('draw'); };
+  if (root.classList.contains('has-intro') && intro) {
+    const t = setTimeout(ready, 2500);
+    const skip = () => { if (!root.classList.contains('has-intro') || root.classList.contains('intro-skipped')) return; root.classList.add('intro-skipped'); clearTimeout(t); setTimeout(ready, 250); };
+    intro.addEventListener('click', skip);
+    addEventListener('keydown', skip, { once: true });
+    intro.addEventListener('animationend', e => { if (e.target === intro && e.animationName === 'introOut') root.classList.remove('has-intro', 'intro-skipped'); });
+  } else requestAnimationFrame(() => requestAnimationFrame(ready));
+
+  /* Footer logo draws itself when it scrolls into view */
+  const footLogo = $('.footer .logo');
+  if (footLogo) {
+    if (reduce || !('IntersectionObserver' in window)) footLogo.classList.add('draw');
+    else { const fo = new IntersectionObserver(es => { if (es[0].isIntersecting) { footLogo.classList.add('draw'); fo.disconnect(); } }, { threshold: .6 }); fo.observe(footLogo); }
+  }
 
   /* ── Reveals ── */
   $$('[data-lines]>span').forEach(s => { const i = document.createElement('span'); i.innerHTML = s.innerHTML; s.innerHTML = ''; s.appendChild(i); });

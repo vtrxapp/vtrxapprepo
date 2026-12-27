@@ -15,17 +15,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="marketing/img/bw-side-1600.webp" imagesrcset="marketing/img/bw-side-800.webp 800w, marketing/img/bw-side-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="marketing/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&(!sessionStorage.getItem('vtrx-intro')||/[?&]intro\b/.test(location.search))){d.classList.add('has-intro');sessionStorage.setItem('vtrx-intro','1')}}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VTRX","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Fitness app for training plans, guided exercises, nutrition and progress tracking."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
+<!-- Intro screen: shown once per visit, skipped with reduced motion. Click or press any key to skip. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro-mark" viewBox="0 0 100 80"><polygon class="c1" pathLength="1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" pathLength="1" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg>
+  <div class="intro-word"><i>V</i><i>T</i><i>R</i><i>X</i></div>
+  <div class="intro-rot"><span><b>Train smarter</b><b>Eat with purpose</b><b>Recover</b><b>Repeat</b></span></div>
+  <span class="intro-hint">Tap to skip</span>
+  <span class="intro-bar"></span>
+</div>
 
 <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="VTRX home">
-    <svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg>
+    <svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" pathLength="1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" pathLength="1" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg>
     <span class="logo-word" aria-hidden="true"><i>V</i><i>T</i><i>R</i><i>X</i></span>
   </a>
   <nav aria-label="Primary">
@@ -263,7 +271,7 @@
   <div class="foot-bottom">
     <div>
       <a href="#top" class="to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-      <a href="#top" class="logo logo-lg" aria-label="VTRX home"><svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg><span class="logo-word" aria-hidden="true"><i>V</i><i>T</i><i>R</i><i>X</i></span></a>
+      <a href="#top" class="logo logo-lg" aria-label="VTRX home"><svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" pathLength="1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" pathLength="1" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg><span class="logo-word" aria-hidden="true"><i>V</i><i>T</i><i>R</i><i>X</i></span></a>
       <p>© 2026 VTRX · Photography: Unsplash and nappy.co</p>
     </div>
     <p class="made">Built by <a href="https://zvikolabz.dev" target="_blank" rel="noopener">zvikolabz.dev</a></p>
