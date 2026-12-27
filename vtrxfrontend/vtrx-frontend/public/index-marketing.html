@@ -4,349 +4,277 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VTRX | Smarter training, nutrition and progress in one app</title>
-<meta name="description" content="VTRX is a fitness companion that brings your training plan, guided exercises, nutrition and progress tracking together. Built around your goal, your level and how you feel today.">
-<meta name="theme-color" content="#050810">
+<meta name="description" content="VTRX is a fitness app that brings your training plan, guided exercises, nutrition and progress tracking together. Built around your goal, your level and how you feel today.">
+<meta name="theme-color" content="#050B16">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VTRX | Built by you. Powered by VTRX.">
-<meta property="og:description" content="Your training, your nutrition and your progress, intelligently connected.">
-<meta property="og:image" content="https://vtrxapp.vercel.app/marketing/img/barbell-back-1600.webp">
+<meta property="og:description" content="Your training, your nutrition and your progress in one app.">
+<meta property="og:image" content="https://vtrxapp.vercel.app/marketing/img/bw-side-1600.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="marketing/img/barbell-back-1600.webp" imagesrcset="marketing/img/barbell-back-800.webp 800w, marketing/img/barbell-back-1600.webp 1600w, marketing/img/barbell-back-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="marketing/img/bw-side-1600.webp" imagesrcset="marketing/img/bw-side-800.webp 800w, marketing/img/bw-side-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="marketing/site.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VTRX","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Fitness companion for training plans, guided exercises, nutrition and progress tracking."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VTRX","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Fitness app for training plans, guided exercises, nutrition and progress tracking."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="VTRX home">
-      <svg width="30" height="26" viewBox="0 0 100 85" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0" fill="#00A3FF"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30" fill="#00A3FF" opacity=".7"/></svg>
-      VTRX
-    </a>
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a href="#experience">The app</a></li>
-        <li><a href="#train">Training</a></li>
-        <li><a href="#nutrition">Nutrition</a></li>
-        <li><a href="#progress">Progress</a></li>
-        <li><button type="button" data-quiz-open style="font-size:14px;font-weight:600;color:rgba(255,255,255,.78)">Find your start</button></li>
-      </ul>
-    </nav>
-    <a href="/" class="btn btn-primary">Get started</a>
-  </div>
+  <a href="#top" class="logo" aria-label="VTRX home">
+    <svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg>
+    <span class="logo-word" aria-hidden="true"><i>V</i><i>T</i><i>R</i><i>X</i></span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#guidance">Training</a></li>
+      <li><a href="#app">The app</a></li>
+      <li><a href="#progress">Progress</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a href="/" class="pill pill-line nav-cta">Get started <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
-<button type="button" class="menu-pill" id="menuBtn" aria-expanded="false" aria-controls="menuSheet">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>MENU</span>
-</button>
+<button type="button" class="menu-pill" id="menuBtn" aria-expanded="false" aria-controls="menuSheet">MENU</button>
 <div class="menu-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menu">
-  <a href="#experience" data-close-menu>The app</a>
-  <a href="#train" data-close-menu>Training</a>
-  <a href="#nutrition" data-close-menu>Nutrition</a>
+  <a href="#guidance" data-close-menu>Training</a>
+  <a href="#app" data-close-menu>The app</a>
   <a href="#progress" data-close-menu>Progress</a>
-  <a href="#yourway" data-close-menu>Your goals</a>
-  <a href="/" class="btn btn-primary">Get started</a>
+  <a href="#faq" data-close-menu>FAQ</a>
+  <a href="/" class="pill pill-solid">Get started</a>
 </div>
 
 <main id="main">
 
 <!-- ── 1 HERO ──────────────────────────────────────────────────────────── -->
-<section class="hero t-dark grain" id="top" aria-labelledby="hero-title">
-  <div class="hero-media" data-parallax="0.18">
-    <img src="marketing/img/barbell-back-1600.webp"
-         srcset="marketing/img/barbell-back-800.webp 800w, marketing/img/barbell-back-1600.webp 1600w, marketing/img/barbell-back-2400.webp 2400w"
-         sizes="100vw" width="1600" height="1068" alt="Athlete holding a loaded barbell across her shoulders in a dark gym" fetchpriority="high">
-  </div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow" data-reveal>AI-assisted training and nutrition</span>
-      <h1 class="d1" id="hero-title" data-split>
-        <span class="ln">Built by you.</span>
-        <span class="ln">Powered by</span>
-        <span class="ln accent">VTRX.</span>
-      </h1>
-      <p class="lead" data-reveal style="--d:.25s">Your fitness journey, intelligently connected. Build workouts, improve your nutrition and track your progress with a smarter fitness companion.</p>
-      <div class="btn-row" data-reveal style="--d:.35s">
-        <a href="/" class="btn btn-primary">Get started
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#experience" class="btn btn-ghost">Explore the app</a>
-      </div>
-      <div class="hero-quiz" data-reveal style="--d:.45s">Not sure where to begin?
-        <button type="button" data-quiz-open>Find your starting point
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-card">
+    <div class="hero-media" data-parallax="0.15">
+      <img src="marketing/img/bw-side-1600.webp" srcset="marketing/img/bw-side-800.webp 800w, marketing/img/bw-side-1600.webp 1600w" sizes="100vw" width="1600" height="2400" alt="Athlete in a black and white studio portrait, looking down with his arms behind his back" fetchpriority="high">
     </div>
-    <div class="hero-device" data-reveal style="--d:.3s">
-      <div class="hero-chip chip-a" aria-hidden="true"><b><i></i>Today: Feeling Good</b><span>Session adjusted to your energy</span></div>
-      <div class="phone"><div class="screen">
-        <img src="marketing/app/dashboard.webp" width="780" height="1688" alt="VTRX home screen with today's mood, AI summary, workout plan and weekly stats">
-      </div></div>
-      <div class="hero-chip chip-b" aria-hidden="true"><b>Full Body Strength</b><span>60 min · 5 exercises</span></div>
+    <div class="hero-inner">
+      <h1 class="h1" id="hero-title" data-lines><span>Built by you.</span><span>Powered by VTRX</span></h1>
+      <div class="quiz-card" data-quiz></div>
     </div>
   </div>
-  <div class="wrap">
-    <div class="hero-tags" data-reveal style="--d:.5s">
-      <span>Mood-adapted sessions</span><span>Guided exercise videos</span><span>Recipes and meal plans</span><span>Streaks and records</span>
+  <div class="hero-mark" aria-hidden="true"><span class="tm">TM</span><span class="wordmark"><i>V</i><i>T</i><i>R</i><i>X</i></span></div>
+  <a class="hero-demo" href="#app">
+    <span class="faces"><img src="marketing/img/home-yoga-800.webp" alt="" width="800" height="538"><img src="marketing/img/dips-800.webp" alt="" width="800" height="533"><img src="marketing/img/bars-woman-800.webp" alt="" width="800" height="1208"><img src="marketing/img/sled-800.webp" alt="" width="800" height="532"></span>
+    <span class="demo-txt"><b>Live</b>demo</span>
+    <span class="demo-logo"><svg viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg></span>
+  </a>
+</section>
+
+<!-- ── 2 PHOTO GRID ────────────────────────────────────────────────────── -->
+<section class="grid-sec" aria-label="People training with VTRX in mind">
+  <div class="pgrid">
+    <div class="pcol" data-speed="-0.12">
+      <figure class="pcard"><img src="marketing/img/gym-stretch-800.webp" alt="" loading="lazy" width="800" height="1200"></figure>
+      <figure class="pcard"><img src="marketing/img/bridge-800.webp" alt="" loading="lazy" width="800" height="1199"></figure>
+      <figure class="pcard"><img src="marketing/img/treadmill-800.webp" alt="" loading="lazy" width="800" height="1200"></figure>
+    </div>
+    <div class="pcol" data-speed="0.05">
+      <figure class="pcard"><img src="marketing/img/dips-800.webp" alt="" loading="lazy" width="800" height="533"></figure>
+      <figure class="pcard"><img src="marketing/img/gym-women-800.webp" alt="" loading="lazy" width="800" height="1200"></figure>
+      <figure class="pcard"><img src="marketing/img/rest-wall-800.webp" alt="" loading="lazy" width="800" height="1198"></figure>
+    </div>
+    <div class="pcol" data-speed="-0.04">
+      <figure class="pcard"><img src="marketing/img/outdoor-stretch-800.webp" alt="" loading="lazy" width="800" height="1199"></figure>
+      <figure class="pcard pcard-text"><img src="marketing/img/bw-smile-800.webp" alt="" loading="lazy" width="800" height="1200"><figcaption>No more<br>guessing</figcaption></figure>
+      <figure class="pcard"><img src="marketing/img/sprint-start-800.webp" alt="" loading="lazy" width="800" height="533"></figure>
+    </div>
+    <div class="pcol" data-speed="0.08">
+      <figure class="pcard"><img src="marketing/img/bars-woman-800.webp" alt="" loading="lazy" width="800" height="1208"></figure>
+      <figure class="pcard"><img src="marketing/img/pullup-800.webp" alt="" loading="lazy" width="800" height="1200"></figure>
+      <figure class="pcard"><img src="marketing/img/side-stretch-800.webp" alt="" loading="lazy" width="800" height="1000"></figure>
+    </div>
+    <div class="pcol" data-speed="-0.08">
+      <figure class="pcard"><img src="marketing/img/home-yoga-800.webp" alt="" loading="lazy" width="800" height="538"></figure>
+      <figure class="pcard"><img src="marketing/img/handstand-800.webp" alt="" loading="lazy" width="800" height="533"></figure>
+      <figure class="pcard"><img src="marketing/img/home-mat-800.webp" alt="" loading="lazy" width="800" height="555"></figure>
     </div>
   </div>
 </section>
 
-<!-- ── 2 PHILOSOPHY ────────────────────────────────────────────────────── -->
-<section class="t-light pad" id="philosophy" aria-labelledby="philo-title">
-  <div class="wrap">
-    <div class="philo-head">
-      <div>
-        <span class="eyebrow" data-reveal>The philosophy</span>
-        <h2 class="d2" id="philo-title" data-split>Fitness is more than a workout.</h2>
-      </div>
-      <p class="lead" data-reveal style="--d:.2s">Results come from what happens around the session too. What you eat, how you recover, whether you show up again next week. VTRX keeps all of it in one place, so every part supports the others.</p>
-    </div>
-    <ol class="pillars">
-      <li class="pillar" data-reveal><span class="no">01</span><h3>Training</h3><p>A structured plan built around your goal, your level and your equipment.</p>
-        <span class="thumb"><img src="marketing/img/deadlift-800.webp" alt="" loading="lazy" width="800" height="533"></span></li>
-      <li class="pillar" data-reveal><span class="no">02</span><h3>Nutrition</h3><p>Recipes with full macros and a weekly plan that fits how you train.</p>
-        <span class="thumb"><img src="marketing/img/buddha-bowl-800.webp" alt="" loading="lazy" width="800" height="533"></span></li>
-      <li class="pillar" data-reveal><span class="no">03</span><h3>Recovery</h3><p>Lighter sessions on low-energy days, so rest is part of the plan.</p>
-        <span class="thumb"><img src="marketing/img/rest-wall-800.webp" alt="" loading="lazy" width="800" height="1198"></span></li>
-      <li class="pillar" data-reveal><span class="no">04</span><h3>Consistency</h3><p>Streaks, milestones and reminders that make showing up a habit.</p>
-        <span class="thumb"><img src="marketing/img/sprint-start-800.webp" alt="" loading="lazy" width="800" height="533"></span></li>
-      <li class="pillar" data-reveal><span class="no">05</span><h3>Progress</h3><p>Workout history, personal records and weekly stats you can actually see.</p>
-        <span class="thumb"><img src="marketing/img/curl-800.webp" alt="" loading="lazy" width="800" height="533"></span></li>
-    </ol>
-  </div>
+<!-- ── 3 STAT CARDS ────────────────────────────────────────────────────── -->
+<section class="stats" aria-label="VTRX in numbers">
+  <a class="scard" href="#how" data-reveal>
+    <img src="marketing/img/sled-1600.webp" srcset="marketing/img/sled-800.webp 800w, marketing/img/sled-1600.webp 1600w" sizes="(max-width:900px) 100vw, 33vw" alt="" loading="lazy" width="1600" height="1065">
+    <span class="dot"></span><span class="num">4<small>Week plan</small></span>
+  </a>
+  <a class="scard" href="#app" data-reveal style="--d:.1s">
+    <img src="marketing/img/gym-run-800.webp" alt="" loading="lazy" width="800" height="1200">
+    <span class="dot"></span><span class="num">4<small>Mood levels</small></span>
+  </a>
+  <a class="scard" href="#how" data-reveal style="--d:.2s">
+    <img src="marketing/img/salmon-bowl-800.webp" alt="" loading="lazy" width="800" height="800">
+    <span class="dot"></span><span class="num">12<small>Recipes</small></span>
+  </a>
 </section>
 
-<!-- Marquee -->
-<div class="marquee" aria-hidden="true" data-marquee>
+<div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <div class="marquee-group"><span>Train smarter</span><i></i><span class="o">Eat with purpose</span><i></i><span>Recover</span><i></i><span class="o">Repeat</span><i></i></div>
-    <div class="marquee-group"><span>Train smarter</span><i></i><span class="o">Eat with purpose</span><i></i><span>Recover</span><i></i><span class="o">Repeat</span><i></i></div>
+    <div class="marquee-group"><span>Reach your full potential</span><i></i><span>Reach your full potential</span><i></i></div>
+    <div class="marquee-group"><span>Reach your full potential</span><i></i><span>Reach your full potential</span><i></i></div>
   </div>
 </div>
 
-<!-- ── 3 EXPERIENCE ────────────────────────────────────────────────────── -->
-<section class="t-dark pad grain" id="experience" aria-labelledby="exp-title">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow" data-reveal>The VTRX experience</span>
-      <h2 class="d2" id="exp-title" data-split>One app. Your whole fitness journey.</h2>
-      <p class="lead" data-reveal style="--d:.2s">VTRX connects the parts of fitness that usually live in different places. Your plan, today's session, what to eat and how far you have come.</p>
-      <ul class="features">
-        <li data-reveal><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b>Workout planning</b><span>A 4-week plan with sessions, sets, reps and rest times laid out for you.</span></div></li>
-        <li data-reveal><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span><div><b>AI-assisted training</b><span>A daily mood check-in shapes the session and VTRXAI summarises your training.</span></div></li>
-        <li data-reveal><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h16a8 8 0 01-16 0zM8 7c0-2 1-3 2-3M12 7c0-2 1-3 2-3"/></svg></span><div><b>Nutrition planning</b><span>Recipes with calories and macros, a meal of the day and a grocery list.</span></div></li>
-        <li data-reveal><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></span><div><b>Progress tracking</b><span>Monthly goals, streaks, workout history and personal records.</span></div></li>
-      </ul>
-    </div>
-    <div data-reveal style="--d:.15s">
-      <div class="app-card" id="appCard">
-        <div class="big" aria-hidden="true">The app</div>
-        <div class="phone"><div class="screen" id="liveScreen">
-          <img src="marketing/app/mood-checkin.webp" width="780" height="1688" alt="VTRX daily check-in asking how you are feeling today" loading="lazy">
-        </div></div>
-        <button type="button" class="live-btn" id="liveBtn"><span class="dot"></span>Try the live demo</button>
-      </div>
-      <p class="app-note">The live demo runs the real app with sample data. No account needed.</p>
-    </div>
+<!-- ── 4 GUIDANCE ──────────────────────────────────────────────────────── -->
+<section class="dark split" id="guidance" aria-labelledby="g-title">
+  <div class="split-copy">
+    <span class="eyebrow" data-reveal>Smart training</span>
+    <h2 class="h2" id="g-title" data-lines><span>Real guidance.</span><span>No guesswork.</span></h2>
+    <p class="body-lg" data-reveal>VTRX looks past generic plans and quick fixes. Your 4-week plan is built from your goal, your level, your equipment and your schedule. Every morning a quick check-in adjusts today's session to how you feel.</p>
+  </div>
+  <figure class="photo-card" data-img>
+    <img src="marketing/img/cable-stretch-1600.webp" srcset="marketing/img/cable-stretch-800.webp 800w, marketing/img/cable-stretch-1600.webp 1600w" sizes="(max-width:900px) 100vw, 40vw" alt="Athlete stretching his arm in a dark gym" loading="lazy" width="1600" height="1067">
+    <span class="pill pill-glass tag">Mood-adapted sessions</span>
+    <span class="rings" aria-hidden="true"><i></i><i></i></span>
+  </figure>
+</section>
+
+<!-- ── 5 HABITS ────────────────────────────────────────────────────────── -->
+<section class="dark split split-rev" id="habits" aria-labelledby="h-title">
+  <div class="bubble-card" data-bubbles>
+    <div class="bubble"><span class="b-ic"><svg viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg></span><div><b>Daily check-in</b>Good morning! How are you feeling today?</div></div>
+    <div class="bubble"><span class="b-ic"><svg viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg></span><div><b>Streak alert</b>Keep your streak alive with today's session.</div></div>
+    <div class="bubble"><span class="b-ic"><svg viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg></span><div><b>Weekly progress report</b>Your week is ready. Take a look.</div></div>
+    <p class="bubble-note">Example notifications. You choose which ones you get.</p>
+  </div>
+  <div class="split-copy">
+    <span class="eyebrow" data-reveal>Consistency</span>
+    <h2 class="h2" id="h-title" data-lines><span>Motivation fades.</span><span>Habits stay.</span></h2>
+    <p class="body-lg" data-reveal>The hardest part of fitness is coming back tomorrow. VTRX keeps you going with a daily check-in, streaks with streak freezes for the days life gets in the way, milestone badges and reminders you control.</p>
   </div>
 </section>
 
-<!-- ── 4 TRAIN SMARTER ─────────────────────────────────────────────────── -->
-<section class="t-light pad" id="train" aria-labelledby="train-title">
-  <div class="wrap">
-    <span class="eyebrow" data-reveal>Training</span>
-    <h2 class="d1" id="train-title" data-split>Train smarter. Become stronger.</h2>
-    <div class="mood-demo">
-      <div>
-        <p class="lead" data-reveal>Every day starts with one question: how are you feeling? VTRX adjusts today's session to your answer, so a bad night's sleep does not break your week.</p>
-        <div class="moods" role="group" aria-label="Try the daily check-in" data-reveal style="--d:.15s">
-          <button type="button" class="mood" aria-pressed="false" data-mood="empty" data-img="marketing/app/mood-empty.webp" data-out="Running on Empty trims today's Full Body Strength to 3 exercises and about 36 minutes."><div><b>Running on Empty</b><span>Rest and recover: gentle session today</span></div><span class="meta">36 min · 3 ex</span></button>
-          <button type="button" class="mood" aria-pressed="false" data-mood="low" data-img="marketing/app/mood-low.webp" data-out="Getting Through It keeps 4 exercises in about 48 minutes."><div><b>Getting Through It</b><span>A light push: you can do this</span></div><span class="meta">48 min · 4 ex</span></button>
-          <button type="button" class="mood" aria-pressed="false" data-mood="okay" data-img="marketing/app/mood-okay.webp" data-out="Feeling Okay runs the planned session as written: 5 exercises, about 60 minutes."><div><b>Feeling Okay</b><span>Standard session ready for you</span></div><span class="meta">60 min · 5 ex</span></button>
-          <button type="button" class="mood" aria-pressed="true" data-mood="good" data-img="marketing/app/mood-good.webp" data-out="Feeling Good runs the full session: 5 exercises, about 60 minutes."><div><b>Feeling Good</b><span>Let's push a little harder today</span></div><span class="meta">60 min · 5 ex</span></button>
-        </div>
-        <p class="mood-readout" id="moodOut" aria-live="polite">Feeling Good runs the full session: 5 exercises, about 60 minutes.</p>
-      </div>
-      <div class="phone" data-reveal style="--d:.2s"><div class="screen">
-        <img class="swap" id="moodImg" src="marketing/app/mood-good.webp" width="780" height="1688" alt="VTRX session preview after choosing a mood" loading="lazy">
-      </div></div>
+<!-- ── 6 THE APP ───────────────────────────────────────────────────────── -->
+<section class="dark app-sec" id="app" aria-labelledby="a-title">
+  <div class="split-copy">
+    <span class="eyebrow" data-reveal>The app</span>
+    <h2 class="h2" id="a-title" data-lines><span>Every feature.</span><span>One app.</span></h2>
+    <p class="body-lg" data-reveal>Try the daily check-in. Pick a mood and see how VTRX adjusts today's Full Body Strength session.</p>
+    <div class="moods" role="group" aria-label="Try the daily check-in" data-reveal>
+      <button type="button" class="mood" aria-pressed="false" data-img="marketing/app/mood-empty.webp" data-out="Running on Empty trims the session to 3 exercises and about 36 minutes.">Running on Empty <span>36 min · 3 ex</span></button>
+      <button type="button" class="mood" aria-pressed="false" data-img="marketing/app/mood-low.webp" data-out="Getting Through It keeps 4 exercises in about 48 minutes.">Getting Through It <span>48 min · 4 ex</span></button>
+      <button type="button" class="mood" aria-pressed="false" data-img="marketing/app/mood-okay.webp" data-out="Feeling Okay runs the planned session: 5 exercises in about 60 minutes.">Feeling Okay <span>60 min · 5 ex</span></button>
+      <button type="button" class="mood" aria-pressed="true" data-img="marketing/app/mood-good.webp" data-out="Feeling Good runs the full session: 5 exercises in about 60 minutes.">Feeling Good <span>60 min · 5 ex</span></button>
     </div>
-
-    <div class="steps3">
-      <article class="step-card" data-reveal>
-        <span class="no">01 · Your plan</span><h3>Know what is next</h3>
-        <p>A 4-week plan built around your goal, level, equipment and schedule. Each session lists sets, reps and rest.</p>
-        <div class="crop"><img src="marketing/app/plan.webp" alt="VTRX My Plan screen with weekly sessions and session detail" loading="lazy" width="780" height="1688"></div>
-      </article>
-      <article class="step-card" data-reveal style="--d:.1s">
-        <span class="no">02 · Guided exercises</span><h3>Learn every lift</h3>
-        <p>Video demonstrations, step-by-step instructions and smart tips for rest, focus and beginners.</p>
-        <div class="crop"><img src="marketing/app/exercise-tips.webp" alt="VTRX exercise screen with smart tips for the bench press" loading="lazy" width="780" height="1688"></div>
-      </article>
-      <article class="step-card" data-reveal style="--d:.2s">
-        <span class="no">03 · Log every set</span><h3>Train with intent</h3>
-        <p>Log weight and reps set by set while you train, then check each exercise off as you go.</p>
-        <div class="crop"><img src="marketing/app/set-logging.webp" alt="VTRX set logging with weight and reps fields" loading="lazy" width="780" height="1688"></div>
-      </article>
-    </div>
+    <p class="mood-out" id="moodOut" aria-live="polite">Feeling Good runs the full session: 5 exercises in about 60 minutes.</p>
+  </div>
+  <div class="app-card" id="appCard" data-reveal>
+    <div class="app-big" aria-hidden="true"><span>The</span><span>app</span></div>
+    <div class="phone"><div class="screen" id="liveScreen">
+      <img id="moodImg" src="marketing/app/mood-good.webp" width="780" height="1688" alt="VTRX session preview for the selected mood" loading="lazy">
+    </div></div>
+    <button type="button" class="live-btn" id="liveBtn"><span class="live-dot"></span>Try the live demo</button>
   </div>
 </section>
 
-<!-- ── 5 NUTRITION ─────────────────────────────────────────────────────── -->
-<section class="nutri t-dark pad" id="nutrition" aria-labelledby="nutri-title">
-  <div class="nutri-bg" data-parallax="0.12"><img src="marketing/img/bowl-overhead-1600.webp" srcset="marketing/img/bowl-overhead-800.webp 800w, marketing/img/bowl-overhead-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="1089"></div>
-  <div class="wrap nutri-grid">
-    <div class="nutri-phones">
-      <div class="phone p1" data-reveal><div class="screen"><img src="marketing/app/nutrition.webp" alt="VTRX nutrition screen with recommended recipes and calories" loading="lazy" width="780" height="1688"></div></div>
-      <div class="phone p2" data-reveal style="--d:.15s"><div class="screen"><img src="marketing/app/meal-of-the-day.webp" alt="VTRX meal of the day with calories, protein, carbs and fats" loading="lazy" width="780" height="1688"></div></div>
-    </div>
-    <div>
-      <span class="eyebrow" data-reveal>Nutrition</span>
-      <h2 class="d2" id="nutri-title" data-split>Nutrition that supports your goals.</h2>
-      <p class="lead" data-reveal style="--d:.2s">Food is half the work. VTRX gives you recipes with clear calories and macros, a meal of the day and a plan that follows the way you train.</p>
-      <div class="goals4" data-reveal style="--d:.25s">
-        <div><b>Muscle development</b><span>High-protein recipes with the numbers shown up front.</span></div>
-        <div><b>Weight management</b><span>Calories on every meal, so portions are never a guess.</span></div>
-        <div><b>General fitness</b><span>Balanced everyday meals that are simple to cook.</span></div>
-        <div><b>Performance</b><span>A weekly meal plan and grocery list <span class="pill">PREMIUM</span></span></div>
-      </div>
-      <p class="fine" data-reveal>VTRX offers general nutrition guidance. It is not medical advice. Talk to a professional about specific dietary needs.</p>
-    </div>
+<!-- ── 7 HOW IT WORKS ──────────────────────────────────────────────────── -->
+<section class="dark how" id="how" aria-labelledby="how-title">
+  <div class="how-head">
+    <span class="eyebrow center" data-reveal>How it works</span>
+    <h2 class="h2 center" id="how-title" data-lines><span>See it. Train it.</span><span>Track it.</span></h2>
+  </div>
+  <div class="rail" tabindex="0" aria-label="How VTRX works. Scroll sideways for more.">
+    <article class="rcard">
+      <h3 class="h3">Know what is next</h3>
+      <p>A 4-week plan built from your goal, level, equipment and schedule. Every session lists sets, reps and rest, so you walk in knowing exactly what to do.</p>
+      <span class="rname">01 · Your plan</span>
+    </article>
+    <article class="rcard rcard-shots"><img src="marketing/app/plan.webp" alt="VTRX My Plan screen" loading="lazy" width="780" height="1688"><img src="marketing/app/workout-active.webp" alt="VTRX workout in progress with a timer" loading="lazy" width="780" height="1688"></article>
+    <article class="rcard">
+      <h3 class="h3">Learn every lift</h3>
+      <p>Video demonstrations, step-by-step instructions and smart tips for rest, focus and beginners. Then log your weight and reps set by set.</p>
+      <span class="rname">02 · Guided exercises</span>
+    </article>
+    <article class="rcard rcard-shots"><img src="marketing/app/exercise-tips.webp" alt="VTRX exercise screen with smart tips" loading="lazy" width="780" height="1688"><img src="marketing/app/set-logging.webp" alt="VTRX set logging" loading="lazy" width="780" height="1688"></article>
+    <article class="rcard">
+      <h3 class="h3">Eat with purpose</h3>
+      <p>Recipes with calories and macros on every meal, plus a meal of the day. Complete meal plans and a grocery list come with Premium.</p>
+      <span class="rname">03 · Nutrition</span>
+    </article>
+    <article class="rcard rcard-shots"><img src="marketing/app/nutrition.webp" alt="VTRX nutrition screen" loading="lazy" width="780" height="1688"><img src="marketing/app/meal-of-the-day.webp" alt="VTRX meal of the day" loading="lazy" width="780" height="1688"></article>
   </div>
 </section>
 
-<!-- ── 6 PROGRESS ──────────────────────────────────────────────────────── -->
-<section class="t-light pad" id="progress" aria-labelledby="prog-title">
-  <div class="wrap">
-    <div class="philo-head">
-      <div>
-        <span class="eyebrow" data-reveal>Progress</span>
-        <h2 class="d1" id="prog-title" data-split>See your progress.</h2>
-      </div>
-      <p class="lead" data-reveal style="--d:.2s">Progress is easy to miss when you only see one day at a time. VTRX shows the bigger picture: how often you trained this month, what you lifted and where you are heading next.</p>
-    </div>
-    <div class="prog-phones">
-      <figure data-reveal><div class="phone"><div class="screen"><img src="marketing/app/workouts.webp" alt="VTRX workouts tab with monthly goals, current streak and this week's plan" loading="lazy" width="780" height="1688"></div></div>
-        <figcaption><b>Training consistency</b>Monthly goals, completion rate and your current streak.</figcaption></figure>
-      <figure data-reveal style="--d:.12s"><div class="phone"><div class="screen"><img src="marketing/app/fitness-stats.webp" alt="VTRX fitness stats with weekly progress by day and training type" loading="lazy" width="780" height="1688"></div></div>
-        <figcaption><b>Weekly stats</b>Days trained, calories, minutes and your best days.</figcaption></figure>
-      <figure data-reveal style="--d:.24s"><div class="phone"><div class="screen"><img src="marketing/app/workout-active.webp" alt="VTRX workout in progress with a session timer" loading="lazy" width="780" height="1688"></div></div>
-        <figcaption><b>Every session counts</b>Timed workouts that feed your history and records.</figcaption></figure>
-    </div>
-    <div class="prog-list" data-reveal>
-      <span>Workout history</span><span>Personal records</span><span>Training calendar</span><span>Progress photos</span><span>Milestone badges</span>
-    </div>
+<!-- ── 8 GIANT LETTERS ─────────────────────────────────────────────────── -->
+<section class="giant" id="yourway" aria-labelledby="yw-title">
+  <h2 class="sr-only" id="yw-title">Your journey, your way</h2>
+  <div class="giant-row" aria-hidden="true">
+    <span class="g-l" data-slide="-1">V</span>
+    <figure class="g-card"><img src="marketing/img/bw-smile-800.webp" alt="" loading="lazy" width="800" height="1200"><figcaption><i></i>Your journey. Your way.</figcaption></figure>
+    <span class="g-l" data-slide="1">TRX</span>
   </div>
 </section>
 
-<!-- ── 7 YOUR WAY ──────────────────────────────────────────────────────── -->
-<section class="yourway t-blue pad" id="yourway" aria-labelledby="way-title">
-  <div class="wrap">
-    <span class="eyebrow" data-reveal>Your fitness journey</span>
-    <h2 class="sr-only" id="way-title">Your fitness journey, your way</h2>
-    <div class="mega" aria-hidden="true" data-parallax-x="-0.04">Your way</div>
-    <div class="goal-grid">
-      <a href="/" class="goal" data-img><img src="marketing/img/chalk-grip-800.webp" srcset="marketing/img/chalk-grip-800.webp 800w, marketing/img/chalk-grip-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">01</span><h3>Build strength</h3><p>Progressive barbell sessions with set-by-set logging.</p></div></a>
-      <a href="/" class="goal" data-img><img src="marketing/img/dumbbell-800.webp" srcset="marketing/img/dumbbell-800.webp 800w, marketing/img/dumbbell-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">02</span><h3>Build muscle</h3><p>Training splits and high-protein recipes that work together.</p></div></a>
-      <a href="/" class="goal" data-img><img src="marketing/img/park-run-800.webp" srcset="marketing/img/park-run-800.webp 800w, marketing/img/park-run-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">03</span><h3>Improve endurance</h3><p>Cardio and HIIT sessions alongside your strength work.</p></div></a>
-      <a href="/" class="goal" data-img><img src="marketing/img/group-run-800.webp" srcset="marketing/img/group-run-800.webp 800w, marketing/img/group-run-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">04</span><h3>Lose weight</h3><p>Steady training plus calories on every meal you choose.</p></div></a>
-      <a href="/" class="goal" data-img><img src="marketing/img/coach-pushup-800.webp" srcset="marketing/img/coach-pushup-800.webp 800w, marketing/img/coach-pushup-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">05</span><h3>General fitness</h3><p>Home, gym or outdoors, with the equipment you actually have.</p></div></a>
-      <a href="/" class="goal" data-img><img src="marketing/img/meal-prep-800.webp" srcset="marketing/img/meal-prep-800.webp 800w, marketing/img/meal-prep-1600.webp 1600w" sizes="(max-width:900px) 50vw, 33vw" alt="" loading="lazy" width="800" height="533">
-        <div class="in"><span class="no">06</span><h3>Healthier habits</h3><p>Daily check-ins, water tracking and streaks that build routine.</p></div></a>
-    </div>
+<!-- ── 9 PROGRESS ──────────────────────────────────────────────────────── -->
+<section class="reel" id="progress" aria-labelledby="p-title">
+  <div class="reel-bg" data-parallax="0.12"><img src="marketing/img/pullup-1600.webp" srcset="marketing/img/pullup-800.webp 800w, marketing/img/pullup-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="2400"></div>
+  <span class="pill pill-glass reel-tag">Workouts, streaks and records</span>
+  <div class="reel-phones">
+    <div class="phone" data-reveal><div class="screen"><img src="marketing/app/workouts.webp" alt="VTRX workouts tab with monthly goals and streak" loading="lazy" width="780" height="1688"></div></div>
+    <div class="phone" data-reveal style="--d:.12s"><div class="screen"><img src="marketing/app/fitness-stats.webp" alt="VTRX weekly fitness stats" loading="lazy" width="780" height="1688"></div></div>
+    <div class="phone" data-reveal style="--d:.24s"><div class="screen"><img src="marketing/app/dashboard.webp" alt="VTRX home screen with weekly stats" loading="lazy" width="780" height="1688"></div></div>
+  </div>
+  <h2 class="reel-title" id="p-title" data-lines><span>Progress</span></h2>
+</section>
+
+<!-- ── 10 FAQ ──────────────────────────────────────────────────────────── -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-side">
+    <h2 class="faq-title" id="faq-title" data-lines><span>FAQ</span></h2>
+    <span class="rings" aria-hidden="true"><i></i><i></i></span>
+  </div>
+  <div class="faq-list">
+    <details class="qa"><summary><span>What is VTRX exactly?</span><i aria-hidden="true"></i></summary><div><p>VTRX is a fitness app that brings your training plan, guided exercises, nutrition and progress tracking together in one place. A daily mood check-in adjusts each session to how you feel.</p></div></details>
+    <details class="qa"><summary><span>How is my training plan made?</span><i aria-hidden="true"></i></summary><div><p>When you sign up, VTRX asks about your goal, your experience, where you train, your equipment and how many days you can train. It builds a 4-week plan from those answers.</p></div></details>
+    <details class="qa"><summary><span>Can I train at home?</span><i aria-hidden="true"></i></summary><div><p>Yes. You tell VTRX whether you train at home, in a full gym, outdoors or a mix. You also choose your equipment, including bodyweight only.</p></div></details>
+    <details class="qa"><summary><span>What comes with Premium?</span><i aria-hidden="true"></i></summary><div><p>Premium adds unlimited workout videos and AI coaching, full analytics with a weekly AI report, complete meal plans with a grocery list and 3 streak freezes a month instead of 1.</p></div></details>
+    <details class="qa"><summary><span>Do I need an account for the demo?</span><i aria-hidden="true"></i></summary><div><p>No. The live demo runs the real app with sample data, so you can look around without signing up.</p></div></details>
+    <details class="qa"><summary><span>Is VTRX medical advice?</span><i aria-hidden="true"></i></summary><div><p>No. VTRX gives general fitness and nutrition guidance. Talk to a professional about injuries, health conditions or specific dietary needs.</p></div></details>
   </div>
 </section>
 
-<!-- ── 8 CONSISTENCY ───────────────────────────────────────────────────── -->
-<section class="t-dark pad grain" id="consistency" aria-labelledby="cons-title">
-  <div class="wrap cons-grid">
-    <div class="cons-photo" data-img>
-      <img src="marketing/img/pullup-800.webp" srcset="marketing/img/pullup-800.webp 800w, marketing/img/pullup-1600.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" alt="Athlete doing a pull-up in a dark gym, shot in black and white" loading="lazy" width="800" height="1200" data-parallax="0.08">
-    </div>
-    <div>
-      <span class="eyebrow" data-reveal>Consistency</span>
-      <h2 class="d2" id="cons-title" data-split>Motivation fades. Habits stay.</h2>
-      <p class="lead" data-reveal style="--d:.2s">The hardest part of fitness is coming back tomorrow. VTRX is built to make that easier, one small win at a time.</p>
-      <ul class="mech">
-        <li data-reveal><b>Daily</b><span><strong>Mood check-in</strong>One tap each morning sets the tone for today's session.</span></li>
-        <li data-reveal><b>Weekly</b><span><strong>Streaks</strong>Keep your streak alive, with streak freezes for the days life gets in the way.</span></li>
-        <li data-reveal><b>Milestones</b><span><strong>Badges</strong>Mark your first workout, a 7-day streak and other wins along the way.</span></li>
-        <li data-reveal><b>Reminders</b><span><strong>Smart notifications</strong>Streak alerts, comeback reminders and a weekly progress report. You choose which ones you get.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ── 9 STORIES (hidden until there are real, verified stories) ───────── -->
-<!-- To publish: remove the hidden attribute and replace each placeholder card with a real,
-     permission-granted member story. Never add invented names, quotes or results. -->
-<section class="stories t-light pad" id="stories" aria-labelledby="stories-title" hidden>
-  <div class="wrap">
-    <span class="eyebrow">Member stories</span>
-    <h2 class="d2" id="stories-title">Not our words. Theirs.</h2>
-    <div class="story-grid">
-      <article class="story"><span class="placeholder-tag">PLACEHOLDER</span><h3>Story headline</h3><p>A real member's words about their training with VTRX, shared with their permission.</p><div class="who">Name · Goal · Time with VTRX</div></article>
-      <article class="story"><span class="placeholder-tag">PLACEHOLDER</span><h3>Story headline</h3><p>A real member's words about their training with VTRX, shared with their permission.</p><div class="who">Name · Goal · Time with VTRX</div></article>
-      <article class="story"><span class="placeholder-tag">PLACEHOLDER</span><h3>Story headline</h3><p>A real member's words about their training with VTRX, shared with their permission.</p><div class="who">Name · Goal · Time with VTRX</div></article>
-    </div>
-  </div>
-</section>
-
-<!-- ── 10 FINAL CTA ────────────────────────────────────────────────────── -->
-<section class="final t-dark pad grain" id="start" aria-labelledby="final-title">
-  <div class="final-bg" data-parallax="0.12"><img src="marketing/img/gym-bw-1600.webp" srcset="marketing/img/gym-bw-800.webp 800w, marketing/img/gym-bw-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="1199"></div>
-  <div class="wrap">
-    <span class="eyebrow" data-reveal>Get started</span>
-    <h2 class="d1" id="final-title" data-split>Your next level starts here.</h2>
-    <p class="lead" data-reveal style="--d:.2s">Build better habits. Train with purpose. Make progress you can see.</p>
-    <div class="btn-row" data-reveal style="--d:.3s">
-      <a href="/" class="btn btn-primary">Get started
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#experience" class="btn btn-ghost">Explore VTRX</a>
-    </div>
-    <div class="hero-quiz" data-reveal style="--d:.4s">Five quick questions.
-      <button type="button" data-quiz-open>See how VTRX fits you
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<!-- ── 11 FINAL CTA ────────────────────────────────────────────────────── -->
+<section class="final" id="start" aria-labelledby="final-title">
+  <div class="final-card">
+    <div class="final-media" data-parallax="0.1"><img src="marketing/img/handstand-1600.webp" srcset="marketing/img/handstand-800.webp 800w, marketing/img/handstand-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1600" height="1067"></div>
+    <div class="final-inner">
+      <h2 class="h1" id="final-title" data-lines><span>Your next level</span><span>starts here.</span></h2>
+      <div class="quiz-card" data-quiz></div>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ── 11 FOOTER ───────────────────────────────────────────────────────── -->
+<!-- ── 12 FOOTER ───────────────────────────────────────────────────────── -->
 <footer class="footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <a href="#top" class="logo" aria-label="VTRX home">
-          <svg width="30" height="26" viewBox="0 0 100 85" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0" fill="#00A3FF"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30" fill="#00A3FF" opacity=".7"/></svg>VTRX</a>
-        <p>A fitness companion for your training, your nutrition and your progress.</p>
-      </div>
-      <div class="foot-col"><h4>Product</h4><ul>
-        <li><a href="#experience">The app</a></li><li><a href="#train">Training</a></li><li><a href="#nutrition">Nutrition</a></li><li><a href="#progress">Progress</a></li></ul></div>
-      <div class="foot-col"><h4>Start</h4><ul>
-        <li><a href="/">Open VTRX</a></li><li><button type="button" data-quiz-open>Find your start</button></li><li><a href="#philosophy">Our approach</a></li></ul></div>
+  <svg class="foot-shape" viewBox="0 0 100 80" aria-hidden="true"><polygon points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg>
+  <div class="foot-cols">
+    <div><h3 class="h3">Ready to start?</h3><p>Open VTRX and build your plan in a few minutes.</p></div>
+    <div><h3 class="h3">Quick links</h3><ul><li><a href="#guidance">Training</a></li><li><a href="#app">The app</a></li><li><a href="#progress">Progress</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h3 class="h3">Start</h3><ul><li><a href="/">Open VTRX</a></li><li><a href="#top">Find your starting point</a></li></ul><a href="/" class="pill pill-line foot-cta">Get started <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="foot-bottom">
+    <div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      <a href="#top" class="logo logo-lg" aria-label="VTRX home"><svg class="logo-mark" viewBox="0 0 100 80" aria-hidden="true"><polygon class="c1" points="50,28 10,0 0,10 50,48 100,10 90,0"/><polygon class="c2" points="50,58 10,30 0,40 50,78 100,40 90,30"/></svg><span class="logo-word" aria-hidden="true"><i>V</i><i>T</i><i>R</i><i>X</i></span></a>
+      <p>© 2026 VTRX · Photography: Unsplash and nappy.co</p>
     </div>
-    <div class="foot-bottom"><span>© 2026 VTRX. All rights reserved.</span><span>Photography: Unsplash</span><span>Built by <a class="credit" href="https://zvikolabz.dev" target="_blank" rel="noopener">zvikolabz.dev</a></span></div>
-    <div class="foot-mega" aria-hidden="true">VTRX</div>
+    <p class="made">Built by <a href="https://zvikolabz.dev" target="_blank" rel="noopener">zvikolabz.dev</a></p>
   </div>
 </footer>
 
-<!-- ── DISCOVERY QUIZ ──────────────────────────────────────────────────── -->
-<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qTitle" aria-hidden="true">
-  <div class="quiz-bg" aria-hidden="true">VTRX</div>
-  <div class="quiz-card">
-    <button type="button" class="quiz-close" id="quizClose" aria-label="Close">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div id="quizBody"></div>
+<!-- Quiz result -->
+<div class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="rTitle" aria-hidden="true">
+  <div class="result-card">
+    <button type="button" class="result-close" id="resultClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="resultBody"></div>
   </div>
 </div>
 

@@ -1,112 +1,103 @@
-/* VTRX marketing site interactions. No libraries. Nothing is stored or sent. */
+/* VTRX marketing site. No libraries. */
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  /* Opened from a local folder: point app links at the live web app */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktop = matchMedia('(min-width: 901px)');
+  /* Opened straight from disk, "/" would be the file system root: send app links to the live demo instead */
   const APP = location.protocol === 'file:' ? 'https://vtrxapp.vercel.app/' : '/';
   if (APP !== '/') $$('a[href="/"]').forEach(a => a.href = APP);
 
-  /* Split headings into words for the line reveal */
-  $$('[data-split]').forEach(el => {
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    let i = 0;
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-            const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
-            w.appendChild(s); frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(el);
-  });
+  /* Logo, wordmark and first headline animate in once the page has painted */
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 
-  /* Reveal on scroll */
-  const targets = $$('[data-reveal],[data-split],[data-img]');
+  /* ── Reveals ── */
+  $$('[data-lines]>span').forEach(s => { const i = document.createElement('span'); i.innerHTML = s.innerHTML; s.innerHTML = ''; s.appendChild(i); });
+  const targets = $$('[data-lines],[data-reveal],[data-img],[data-bubbles],.rings');
   if (reduce || !('IntersectionObserver' in window)) targets.forEach(t => t.classList.add('in'));
   else {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(t => io.observe(t));
   }
 
-  /* Nav background after the hero starts scrolling */
-  const nav = $('#nav');
-  const onNav = () => nav.classList.toggle('solid', scrollY > 40);
-  onNav(); addEventListener('scroll', onNav, { passive: true });
-
-  /* Parallax (desktop only, off for reduced motion) */
-  const px = $$('[data-parallax],[data-parallax-x]');
-  const wide = matchMedia('(min-width: 901px)');
-  let ticking = false;
-  const paint = () => {
-    ticking = false;
-    if (reduce || !wide.matches) { px.forEach(el => el.style.transform = ''); return; }
-    const vh = innerHeight;
-    px.forEach(el => {
-      const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const c = (r.top + r.height / 2 - vh / 2);
-      if (el.dataset.parallax) el.style.transform = `translate3d(0,${(c * -parseFloat(el.dataset.parallax)).toFixed(1)}px,0)`;
-      else el.style.transform = `translate3d(${(c * parseFloat(el.dataset.parallaxX)).toFixed(1)}px,0,0)`;
-    });
+  /* Count the stat numbers up when they come into view */
+  const counters = $$('.num');
+  const countUp = el => {
+    const node = el.firstChild, end = parseInt(node.textContent, 10), t0 = performance.now(), dur = 1200;
+    const tick = t => { const p = Math.min(1, (t - t0) / dur); node.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    node.textContent = '0'; requestAnimationFrame(tick);
   };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
-  if (px.length) { addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); paint(); }
-
-  /* Marquee follows scroll direction */
-  const mq = $('[data-marquee]');
-  if (mq && !reduce) {
-    let last = scrollY;
-    addEventListener('scroll', () => {
-      const y = scrollY; if (Math.abs(y - last) < 4) return;
-      mq.classList.toggle('rev', y < last); last = y;
-    }, { passive: true });
+  if (!reduce && 'IntersectionObserver' in window) {
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
+    counters.forEach(c => cio.observe(c));
   }
 
-  /* Mobile menu */
-  const mb = $('#menuBtn'), ms = $('#menuSheet');
-  const setMenu = open => {
-    ms.classList.toggle('open', open); mb.setAttribute('aria-expanded', open);
-    mb.querySelector('span').textContent = open ? 'CLOSE' : 'MENU';
-    document.body.style.overflow = open ? 'hidden' : '';
+  /* ── Nav: hides while scrolling down, comes back solid on the way up ── */
+  const nav = $('#nav'), marquee = $('.marquee');
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY, down = y > lastY;
+    nav.classList.toggle('solid', y > 80);
+    nav.classList.toggle('hide', down && y > 300 && !menuOpen());
+    if (marquee && Math.abs(y - lastY) > 2) marquee.classList.toggle('rev', !down);
+    lastY = y;
   };
-  mb.addEventListener('click', () => setMenu(!ms.classList.contains('open')));
-  $$('[data-close-menu]').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('scroll', onScroll, { passive: true });
 
-  /* Mood demo: real session previews captured from the app */
-  const moodImg = $('#moodImg'), moodOut = $('#moodOut');
-  $$('.mood').forEach(b => {
-    const pre = new Image(); pre.src = b.dataset.img;
-    b.addEventListener('click', () => {
-      $$('.mood').forEach(x => x.setAttribute('aria-pressed', x === b));
-      moodOut.textContent = b.dataset.out;
-      if (reduce) { moodImg.src = b.dataset.img; return; }
-      moodImg.style.opacity = 0;
-      setTimeout(() => { moodImg.src = b.dataset.img; moodImg.style.opacity = 1; }, 220);
+  /* ── Parallax, desktop only ── */
+  const par = $$('[data-parallax]'), cols = $$('[data-speed]'), slides = $$('[data-slide]'), mark = $('.hero-mark');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    if (!desktop.matches) { [...par, ...cols, ...slides].forEach(el => el.style.transform = ''); return; }
+    const vh = innerHeight;
+    par.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
+      el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
     });
-  });
+    cols.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed) * 2).toFixed(1)}px,0)`;
+    });
+    slides.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh; /* about -1..1 */
+      el.style.transform = `translate3d(${(p * 18 * -parseFloat(el.dataset.slide)).toFixed(2)}vw,0,0)`;
+    });
+    if (mark) mark.style.transform = `translate3d(${(-scrollY * .08).toFixed(1)}px,0,0)`;
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  if (!reduce) { addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame(); }
 
-  /* Live demo: load the real app inside the phone only when asked */
+  /* ── Mobile menu ── */
+  const mb = $('#menuBtn'), ms = $('#menuSheet');
+  const menuOpen = () => ms.classList.contains('open');
+  const setMenu = o => { ms.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'CLOSE' : 'MENU'; document.body.style.overflow = o ? 'hidden' : ''; if (o) nav.classList.remove('hide'); };
+  mb.addEventListener('click', () => setMenu(!menuOpen()));
+  $$('[data-close-menu]', ms).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ── Mood demo ── */
+  const moodImg = $('#moodImg'), moodOut = $('#moodOut');
+  $$('.mood').forEach(b => b.addEventListener('click', () => {
+    $$('.mood').forEach(x => x.setAttribute('aria-pressed', x === b));
+    moodOut.textContent = b.dataset.out;
+    if (!moodImg || !moodImg.isConnected) return;
+    const swap = () => { moodImg.src = b.dataset.img; moodImg.style.opacity = 1; };
+    if (reduce) return swap();
+    moodImg.style.opacity = 0; setTimeout(swap, 220);
+  }));
+
+  /* ── Live demo: load the real app inside the phone only when asked ── */
   const liveBtn = $('#liveBtn'), liveScreen = $('#liveScreen'), appCard = $('#appCard');
   liveBtn.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = APP; f.title = 'VTRX live demo'; f.loading = 'eager';
     f.style.cssText = 'width:390px;height:844px;transform-origin:0 0;border-radius:0';
+    appCard.classList.add('is-live');
     /* Same insets as the screenshots: 4% sides, 7.2% top, 2.8% bottom */
     const fit = () => {
-      const W = liveScreen.clientWidth, H = liveScreen.clientHeight, L = W * .04, T = H * .072;
-      const s = (W - 2 * L) / 390;
+      const W = liveScreen.clientWidth, H = liveScreen.clientHeight, L = W * .04, T = H * .072, s = (W - 2 * L) / 390;
       f.style.left = L + 'px'; f.style.top = T + 'px';
       f.style.transform = `scale(${s})`; f.style.height = ((H - T - H * .028) / s) + 'px';
     };
@@ -115,17 +106,25 @@
     const guard = document.createElement('div');
     guard.style.cssText = 'position:absolute;top:7.2%;right:4%;width:22%;height:8%;z-index:2';
     guard.setAttribute('aria-hidden', 'true'); liveScreen.appendChild(guard);
-    appCard.classList.add('is-live');
     f.focus();
   });
 
-  /* ── Discovery quiz ─────────────────────────────────────────────────── */
+  /* ── Rail: drag to scroll with a mouse ── */
+  $$('.rail').forEach(rail => {
+    let down = false, x0 = 0, s0 = 0, moved = false;
+    rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = rail.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; rail.classList.add('drag'); } rail.scrollLeft = s0 - dx; });
+    addEventListener('pointerup', () => { down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+  });
+
+  /* ── Discovery quiz: inline, step by step. Nothing is stored or sent. ── */
   const Q = [
-    { k: 'goal', t: 'What is your main goal?', s: 'Pick the one that matters most right now.', o: ['Build Muscle', 'Lose Weight', 'Get Toned', 'Improve Endurance', 'Improve Energy', 'Stay Active'] },
-    { k: 'level', t: 'How would you describe your experience?', s: 'There is no wrong answer here.', o: ['Beginner', 'Intermediate', 'Advanced', 'Professional'] },
-    { k: 'place', t: 'Where do you prefer to train?', s: 'VTRX plans around the space you have.', o: ['Home', 'Full Gym', 'Outdoors', 'Mix of both'] },
-    { k: 'days', t: 'How many days a week can you train?', s: 'Be realistic. Consistency beats intensity.', o: ['2 days', '3 days', '4 days', '5 days', '6 days', 'It varies'] },
-    { k: 'help', t: 'What would you most like help with?', s: 'Choose as many as you like.', multi: true, o: ['A structured plan', 'Learning the exercises', 'Nutrition', 'Tracking progress', 'Staying consistent'] }
+    { k: 'goal', t: 'What is your main goal?', o: ['Build Muscle', 'Lose Weight', 'Get Toned', 'Improve Endurance', 'Improve Energy', 'Stay Active'] },
+    { k: 'level', t: 'How much training experience do you have?', o: ['Beginner', 'Intermediate', 'Advanced', 'Professional'] },
+    { k: 'place', t: 'Where do you prefer to train?', o: ['Home', 'Full Gym', 'Outdoors', 'Mix of both'] },
+    { k: 'days', t: 'How many days a week can you train?', o: ['2 days', '3 days', '4 days', '5 days', '6 days', 'It varies'] },
+    { k: 'help', t: 'What do you want the most help with?', o: ['A structured plan', 'Learning the exercises', 'Nutrition', 'Tracking progress', 'Staying consistent'] }
   ];
   const ICON = {
     plan: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
@@ -138,71 +137,70 @@
   const FEATURES = {
     'A structured plan': ['plan', 'Your 4-week plan', 'Sessions, sets, reps and rest built from your answers when you sign up.'],
     'Learning the exercises': ['video', 'Guided exercises', 'Video demonstrations, step-by-step instructions and smart tips.'],
-    'Nutrition': ['food', 'Recipes and meal planning', 'Calories and macros on every recipe, with a weekly plan on Premium.'],
+    'Nutrition': ['food', 'Recipes and meal planning', 'Calories and macros on every recipe, with complete meal plans on Premium.'],
     'Tracking progress': ['chart', 'Progress you can see', 'Workout history, personal records and weekly stats.'],
     'Staying consistent': ['flame', 'Streaks and milestones', 'Daily check-ins, streaks, badges and reminders.']
   };
-  const HEAD = {
-    'Build Muscle': 'Build muscle, your way.', 'Lose Weight': 'Lose weight, your way.', 'Get Toned': 'Get toned, your way.',
-    'Improve Endurance': 'Go further, your way.', 'Improve Energy': 'More energy, your way.', 'Stay Active': 'Stay active, your way.'
-  };
-  const quiz = $('#quiz'), body = $('#quizBody');
-  let step = 0, ans = {}, opener = null;
+  const HEAD = { 'Build Muscle': 'Build muscle, your way.', 'Lose Weight': 'Lose weight, your way.', 'Get Toned': 'Get toned, your way.', 'Improve Endurance': 'Go further, your way.', 'Improve Energy': 'More energy, your way.', 'Stay Active': 'Stay active, your way.' };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  const render = () => {
-    if (step >= Q.length) return renderResult();
-    const q = Q[step], cur = ans[q.k] || (q.multi ? [] : null);
-    body.innerHTML = `<div class="q-panel">
-      <div class="q-top"><span class="q-step">STEP ${step + 1}/${Q.length}</span><span class="q-bar"><i style="width:${((step + 1) / Q.length) * 100}%"></i></span></div>
-      <h2 class="q-title" id="qTitle">${q.t}</h2><p class="q-sub">${q.s}</p>
-      <div class="q-opts" role="group" aria-label="${q.t}">${q.o.map(o => `<button type="button" class="q-opt" aria-pressed="${q.multi ? cur.includes(o) : cur === o}">${o}</button>`).join('')}</div>
-      <div class="q-nav"><button type="button" class="q-back" ${step ? '' : 'hidden'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
-      <button type="button" class="btn btn-primary q-next" ${(q.multi ? cur.length : cur) ? '' : 'disabled'}>${step === Q.length - 1 ? 'See my result' : 'Next'}</button></div></div>`;
-    $$('.q-opt', body).forEach(b => b.addEventListener('click', () => {
-      const v = b.textContent;
-      if (q.multi) { const a = ans[q.k] || []; ans[q.k] = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; render(); }
-      else { ans[q.k] = v; render(); if (!reduce) setTimeout(() => { step++; render(); focusFirst(); }, 260); }
-    }));
-    $('.q-back', body).addEventListener('click', () => { step--; render(); focusFirst(); });
-    $('.q-next', body).addEventListener('click', () => { step++; render(); focusFirst(); });
-  };
+  const result = $('#result'), rBody = $('#resultBody');
+  let opener = null;
 
-  const renderResult = () => {
-    const picks = [...(ans.help || [])];
-    if (ans.level === 'Beginner' && !picks.includes('Learning the exercises')) picks.push('Learning the exercises');
-    if (!picks.length) picks.push('A structured plan', 'Tracking progress');
-    const cards = picks.slice(0, 4).map(p => { const [ic, b, s] = FEATURES[p]; return `<div class="r-card"><span class="ic">${ICON[ic]}</span><div><b>${b}</b><span>${s}</span></div></div>`; });
+  $$('[data-quiz]').forEach((card, n) => {
+    let step = 0, ans = {};
+    const render = (focus) => {
+      const q = Q[step], id = `q${n}-${step}`, val = ans[q.k] || '';
+      card.innerHTML = `<div class="quiz-anim">
+        <div class="quiz-top"><span class="quiz-step">STEP ${step + 1}/${Q.length}</span><span class="quiz-bar" aria-hidden="true"><i style="width:${((step + 1) / Q.length) * 100}%"></i></span></div>
+        <label class="quiz-q" for="${id}">${q.t}</label>
+        <div class="quiz-row">
+          <span class="quiz-sel"><select id="${id}"><option value="">Make a choice</option>${q.o.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>
+          <button type="button" class="quiz-next"${val ? '' : ' disabled'}>${step === Q.length - 1 ? 'Result' : 'Next'} ${arrow}</button>
+        </div>
+        <div class="quiz-foot"><span>See how VTRX fits your goals</span>${step ? '<button type="button" class="quiz-back">Back</button>' : ''}</div>
+      </div>`;
+      const sel = $('select', card), next = $('.quiz-next', card), back = $('.quiz-back', card);
+      sel.addEventListener('change', () => { ans[q.k] = sel.value; next.disabled = !sel.value; });
+      next.addEventListener('click', () => {
+        if (!ans[q.k]) return;
+        if (step < Q.length - 1) { step++; render(true); }
+        else { openResult(ans, next, () => { step = 0; ans = {}; render(true); }); }
+      });
+      back && back.addEventListener('click', () => { step--; render(true); });
+      if (focus) sel.focus({ preventScroll: true });
+    };
+    render(false);
+  });
+
+  const openResult = (ans, from, restart) => {
+    opener = from;
+    const picks = [ans.help];
+    if (ans.level === 'Beginner' && ans.help !== 'Learning the exercises') picks.push('Learning the exercises');
+    if (ans.help !== 'Tracking progress') picks.push('Tracking progress');
+    const cards = picks.map(p => { const [ic, b, s] = FEATURES[p]; return `<div class="r-card"><span class="ic">${ICON[ic]}</span><div><b>${b}</b><span>${s}</span></div></div>`; });
     cards.push(`<div class="r-card"><span class="ic">${ICON.mood}</span><div><b>Sessions that fit your day</b><span>A quick mood check-in adjusts today's workout to your energy.</span></div></div>`);
-    body.innerHTML = `<div class="q-panel">
-      <div class="q-top"><span class="q-step">YOUR RESULT</span><span class="q-bar"><i style="width:100%"></i></span></div>
-      <h2 class="q-title" id="qTitle">${HEAD[ans.goal] || 'Your way.'}</h2>
-      <div class="r-summary">${[ans.goal, ans.level, ans.place, ans.days === 'It varies' ? 'Flexible schedule' : ans.days + ' a week'].map(x => `<span>${x}</span>`).join('')}</div>
-      <p class="q-sub">Here is how VTRX can support you.</p>
+    rBody.innerHTML = `<span class="r-step">YOUR STARTING POINT</span>
+      <h2 class="r-title" id="rTitle">${HEAD[ans.goal]}</h2>
+      <div class="r-summary">${[ans.goal, ans.level, ans.place, ans.days === 'It varies' ? 'Flexible schedule' : ans.days + ' a week'].map(x => `<span>${esc(x)}</span>`).join('')}</div>
       <div class="r-cards">${cards.join('')}</div>
       <p class="r-note">When you create your account, VTRX asks about your goal, level, equipment and schedule, then builds your training plan from your answers. Nothing you chose here is saved or sent anywhere.</p>
-      <div class="q-nav"><button type="button" class="q-back" id="qRetake"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Start again</button>
-      <a href="/" class="btn btn-primary q-next">Get started</a></div></div>`;
-    $('#qRetake').addEventListener('click', () => { step = 0; ans = {}; render(); focusFirst(); });
+      <div class="r-actions"><a href="${APP}" class="pill pill-solid">Get started ${arrow}</a><button type="button" class="quiz-back" id="rRestart">Start again</button></div>`;
+    $('#rRestart').addEventListener('click', () => { closeResult(false); restart(); });
+    result.classList.add('open'); result.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    setTimeout(() => $('.pill', rBody).focus(), 60);
   };
-
-  const focusFirst = () => { const f = $('.q-opt[aria-pressed="true"], .q-opt, .q-next', body); f && f.focus({ preventScroll: true }); };
-  const open = e => {
-    opener = e && e.currentTarget; step = 0; ans = {}; render();
-    if (ms.classList.contains('open')) setMenu(false);
-    quiz.classList.add('open'); quiz.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-    setTimeout(focusFirst, 60);
+  const closeResult = (refocus = true) => {
+    result.classList.remove('open'); result.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+    if (refocus && opener && opener.isConnected) opener.focus();
   };
-  const close = () => {
-    quiz.classList.remove('open'); quiz.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
-    opener && opener.focus();
-  };
-  $$('[data-quiz-open]').forEach(b => b.addEventListener('click', open));
-  $('#quizClose').addEventListener('click', close);
-  quiz.addEventListener('click', e => { if (e.target === quiz) close(); });
+  $('#resultClose').addEventListener('click', () => closeResult());
+  result.addEventListener('click', e => { if (e.target === result) closeResult(); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (quiz.classList.contains('open')) close(); else if (ms.classList.contains('open')) setMenu(false); }
-    if (e.key === 'Tab' && quiz.classList.contains('open')) {
-      const f = $$('button:not([disabled]),a[href]', quiz.querySelector('.quiz-card')); if (!f.length) return;
+    if (e.key === 'Escape') { if (result.classList.contains('open')) closeResult(); else if (menuOpen()) setMenu(false); }
+    if (e.key === 'Tab' && result.classList.contains('open')) {
+      const f = $$('button,a[href]', result); if (!f.length) return;
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
